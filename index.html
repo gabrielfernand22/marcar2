@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BaseConnect | A ponte direta entre o talento da arquibancada e o campo profissional</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            850: '#162036',
+                            900: '#0F172A',
+                            950: '#080D1A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10B981; }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .sport-grid-bg {
+            background-image: radial-gradient(rgba(16, 185, 129, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #modal-qrcode, #modal-qrcode * { visibility: visible; }
+            #modal-qrcode { position: fixed; inset: 0; background: #fff !important; }
+        }
+    </style>
+</head>
+<body class="bg-navy-950 text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-navy-950 sport-grid-bg min-h-screen flex flex-col">
+
+    <!-- ========================================================= -->
+    <!-- TELA DE AUTENTICAÇÃO (LOGIN E CADASTRO)                   -->
+    <!-- ========================================================= -->
+    <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+        <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 glass-card rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
+            
+            <!-- Painel Esquerdo: Identidade & Proposta de Valor -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-navy-900 via-navy-950 to-emerald-950/60 p-7 sm:p-9 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-800 relative overflow-hidden">
+                <div class="space-y-6 relative z-10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-lime-500 flex items-center justify-center text-navy-950 font-extrabold text-xl shadow-lg shadow-emerald-500/25">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <span class="font-display font-extrabold text-2xl tracking-tight text-white">Base<span class="text-emerald-400">Connect</span></span>
+                            <span class="ml-1.5 text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30">Oficial</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight">
+                            A ponte direta entre o talento da arquibancada e o campo profissional.
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Conectamos jovens atletas das categorias de base diretamente aos departamentos de captação verificados de clubes de futebol, vôlei, basquete e futsal.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-qrcode text-xs"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xs font-bold text-white">Peneiras Oficiais sem Intermediários</h3>
+                                <p class="text-[11px] text-slate-400">Inscrição direta com emissão imediata de Passe QR Code.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-video text-xs"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xs font-bold text-white">Desafios Remotos & Currículo Vivo</h3>
+                                <p class="text-[11px] text-slate-400">Envie lances técnicos e receba selos e feedback real dos olheiros.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-chart-line text-xs"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xs font-bold text-white">Frequência, Peladas & Backup JSON</h3>
+                                <p class="text-[11px] text-slate-400">Acompanhe sua evolução e exporte seus dados quando quiser.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 mt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 relative z-10">
+                    <span><i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i> Ambiente Seguro Sub-13 a Sub-20</span>
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="exportDatabaseJson()" class="text-slate-400 hover:text-sky-400 underline transition">
+                            Exportar JSON
+                        </button>
+                        <button type="button" onclick="resetBrowserData()" class="text-slate-400 hover:text-emerald-400 underline transition">
+                            Resetar Dados
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Painel Direito: Formulários de Login e Cadastro -->
+            <div class="lg:col-span-7 p-6 sm:p-9 bg-navy-900/60 flex flex-col justify-center">
+                
+                <!-- Abas Login / Cadastro -->
+                <div class="grid grid-cols-2 bg-navy-950 p-1.5 rounded-2xl border border-slate-800 mb-6">
+                    <button id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-500 text-navy-950 shadow">
+                        Entrar (Login)
+                    </button>
+                    <button id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-400 hover:text-white">
+                        Criar Conta (Cadastro)
+                    </button>
+                </div>
+
+                <!-- FORMULÁRIO DE LOGIN -->
+                <div id="auth-form-login" class="space-y-5">
+                    <div>
+                        <h2 class="font-display font-extrabold text-xl text-white">Acesse sua conta BaseConnect</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Entre com seu e-mail e senha ou utilize uma conta de demonstração abaixo.</p>
+                    </div>
+
+                    <form onsubmit="handleLogin(event)" class="space-y-4">
+                        <div>
+                            <label class="text-xs font-semibold text-slate-300 block mb-1.5">E-mail</label>
+                            <div class="relative">
+                                <i class="fa-regular fa-envelope absolute left-3.5 top-3 text-slate-500 text-sm"></i>
+                                <input id="login-email" type="email" required placeholder="seu.email@exemplo.com" class="w-full bg-navy-950 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs font-semibold text-slate-300 block mb-1.5">Senha</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-lock absolute left-3.5 top-3 text-slate-500 text-sm"></i>
+                                <input id="login-password" type="password" required placeholder="••••••••" class="w-full bg-navy-950 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <p id="login-error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 px-3 py-2 rounded-xl"></p>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-lime-500 hover:from-emerald-400 hover:to-lime-400 text-navy-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-right-to-bracket"></i> Entrar na Plataforma
+                        </button>
+                    </form>
+
+                    <!-- Contas de Demonstração (1 clique) -->
+                    <div class="pt-4 border-t border-slate-800 space-y-2.5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles text-orange-400"></i> Contas de Demonstração (1 clique para testar)
+                        </span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button type="button" onclick="quickDemoLogin('athlete')" class="p-3 rounded-xl bg-navy-950 hover:bg-navy-850 border border-slate-800 hover:border-emerald-500/40 text-left transition group">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-white group-hover:text-emerald-400">Lucas Silva (Atleta)</span>
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-bold">Sub-17</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 truncate mt-0.5">lucas.atleta@email.com</p>
+                            </button>
+
+                            <button type="button" onclick="quickDemoLogin('scout')" class="p-3 rounded-xl bg-navy-950 hover:bg-navy-850 border border-slate-800 hover:border-orange-500/40 text-left transition group">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-white group-hover:text-orange-400">Olheiro Chefe</span>
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-400 font-bold">Clube</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 truncate mt-0.5">olheiro@atleticohorizonte.com.br</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FORMULÁRIO DE CADASTRO -->
+                <div id="auth-form-register" class="hidden space-y-4">
+                    <div>
+                        <h2 class="font-display font-extrabold text-xl text-white">Crie seu Perfil Oficial</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Escolha seu perfil abaixo para configurar sua conta no BaseConnect.</p>
+                    </div>
+
+                    <form onsubmit="handleRegister(event)" class="space-y-3.5">
+                        <!-- Seletor Obrigatório de Tipo de Conta -->
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="reg-role" value="athlete" checked onchange="toggleRegisterRoleFields('athlete')" class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-navy-950 border border-slate-700 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/10 text-center transition">
+                                    <i class="fa-solid fa-running text-emerald-400 text-base mb-1 block"></i>
+                                    <span class="text-xs font-extrabold text-white block">Sou Jovem Atleta</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="reg-role" value="scout" onchange="toggleRegisterRoleFields('scout')" class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-navy-950 border border-slate-700 peer-checked:border-orange-400 peer-checked:bg-orange-500/10 text-center transition">
+                                    <i class="fa-solid fa-shield-halved text-orange-400 text-base mb-1 block"></i>
+                                    <span class="text-xs font-extrabold text-white block">Sou Clube / Olheiro</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Campos Comuns -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="sm:col-span-2">
+                                <label id="reg-name-label" class="text-xs font-semibold text-slate-300 block mb-1">Nome Completo do Atleta</label>
+                                <input id="reg-name" type="text" required placeholder="Ex: Pedro Henrique Santos" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="text-xs font-semibold text-slate-300 block mb-1">E-mail</label>
+                                <input id="reg-email" type="email" required placeholder="pedro@email.com" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="text-xs font-semibold text-slate-300 block mb-1">Criar Senha</label>
+                                <input id="reg-password" type="password" required minlength="4" placeholder="Mínimo 4 caracteres" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Campos Específicos: JOVEM ATLETA -->
+                        <div id="reg-athlete-fields" class="p-3.5 rounded-2xl bg-navy-950/90 border border-slate-800 space-y-3">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 block">Dados Iniciais (Ficha Técnica inicia zerada para preencher no Currículo Vivo)</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="text-[11px] text-slate-400 block mb-1">Idade (13 a 20)</label>
+                                    <input id="reg-age" type="number" min="13" max="20" placeholder="Ex: 16" class="w-full bg-navy-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                                </div>
+                                <div>
+                                    <label class="text-[11px] text-slate-400 block mb-1">Modalidade Principal</label>
+                                    <select id="reg-sport" class="w-full bg-navy-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                                        <option value="Futebol">Futebol</option>
+                                        <option value="Vôlei">Vôlei</option>
+                                        <option value="Basquete">Basquete</option>
+                                        <option value="Futsal">Futsal</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-400">
+                                Sua conta começará com <strong class="text-white">0% de engajamento</strong>, <strong class="text-white">0 peladas</strong> e ficha técnica pendente de preenchimento.
+                            </p>
+                        </div>
+
+                        <!-- Campos Específicos: CLUBE / OLHEIRO -->
+                        <div id="reg-scout-fields" class="hidden p-3.5 rounded-2xl bg-navy-950/90 border border-slate-800 space-y-3">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-orange-400 block">Dados da Comissão Técnica / Clube</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <div>
+                                    <label class="text-[11px] text-slate-400 block mb-1">Modalidades Gerenciadas</label>
+                                    <input id="reg-club-sports" type="text" value="Futebol, Vôlei, Futsal" class="w-full bg-navy-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                                </div>
+                                <div>
+                                    <label class="text-[11px] text-slate-400 block mb-1">Cidade / Estado</label>
+                                    <input id="reg-club-city" type="text" value="Belo Horizonte / MG" class="w-full bg-navy-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                                </div>
+                                <div>
+                                    <label class="text-[11px] text-slate-400 block mb-1">Cargo</label>
+                                    <input id="reg-club-role" type="text" value="Olheiro Chefe / Base" class="w-full bg-navy-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                                </div>
+                            </div>
+                        </div>
+
+                        <p id="register-error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 px-3 py-2 rounded-xl"></p>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-user-plus"></i> Finalizar Cadastro e Entrar
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- APLICAÇÃO LOGADA (CABEÇALHO + PAINÉIS EXCLUSIVOS)          -->
+    <!-- ========================================================= -->
+    <div id="app-shell" class="hidden flex-col min-h-screen">
+
+        <!-- CABEÇALHO LOGADO -->
+        <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-slate-800 shadow-xl">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+                    <!-- Logo & Slogan -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-lime-500 flex items-center justify-center text-navy-950 font-extrabold text-xl shadow-lg shadow-emerald-500/25">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white">Base<span class="text-emerald-400">Connect</span></span>
+                                <span id="header-badge-type" class="text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Atleta</span>
+                            </div>
+                            <p class="text-[11px] sm:text-xs text-slate-400 hidden md:block">A ponte direta entre o talento da arquibancada e o campo profissional.</p>
+                        </div>
+                    </div>
+
+                    <!-- Área Direita: Backup, Notificações, Perfil Logado & Botão Sair -->
+                    <div class="flex items-center gap-2.5 sm:gap-3">
+                        <button onclick="exportDatabaseJson()" title="Exportar Backup JSON" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold transition">
+                            <i class="fa-solid fa-download text-sky-400"></i> Backup
+                        </button>
+
+                        <!-- Sino de Notificações -->
+                        <div class="relative">
+                            <button onclick="toggleNotifications()" class="relative p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 transition border border-slate-700">
+                                <i class="fa-solid fa-bell"></i>
+                                <span id="notif-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 text-navy-950 text-[11px] font-extrabold flex items-center justify-center shadow">0</span>
+                            </button>
+
+                            <!-- Dropdown Notificações -->
+                            <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-navy-900 border border-slate-700 rounded-2xl shadow-2xl z-50 overflow-hidden">
+                                <div class="p-3.5 bg-navy-850 border-b border-slate-800 flex items-center justify-between">
+                                    <span class="font-bold text-sm text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-satellite-dish text-emerald-400"></i> Notificações ao Vivo
+                                    </span>
+                                    <button onclick="markAllNotifsRead()" class="text-xs text-emerald-400 hover:underline">Marcar lidas</button>
+                                </div>
+                                <div id="notif-list" class="max-h-80 overflow-y-auto divide-y divide-slate-800"></div>
+                            </div>
+                        </div>
+
+                        <!-- Avatar e Nome do Usuário Logado -->
+                        <div class="flex items-center gap-2.5 pl-2 border-l border-slate-800">
+                            <div id="header-avatar" class="w-9 h-9 rounded-full bg-gradient-to-tr from-emerald-400 to-lime-500 flex items-center justify-center font-extrabold text-navy-950 text-xs">
+                                LS
+                            </div>
+                            <div class="hidden sm:block text-left">
+                                <p id="header-user-name" class="text-xs font-bold text-white leading-tight">Lucas Silva</p>
+                                <p id="header-user-role" class="text-[11px] text-emerald-400">Meia-Atacante • Sub-17</p>
+                            </div>
+                        </div>
+
+                        <!-- Botão Logout ("Sair") -->
+                        <button onclick="logoutUser()" title="Sair da Conta" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500 hover:text-white text-rose-400 border border-rose-500/30 text-xs font-bold flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Sair</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+            <!-- ========================================================= -->
+            <!-- 1. PAINEL EXCLUSIVO DO JOVEM ATLETA                       -->
+            <!-- ========================================================= -->
+            <div id="view-athlete" class="hidden space-y-6">
+                
+                <!-- Menu do Atleta: Hub do Clube vs Meu Currículo Vivo -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-navy-900/90 p-3 rounded-2xl border border-slate-800">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="switchMainSection('club-hub')" id="nav-club-hub" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-emerald-500 text-navy-950 shadow transition">
+                            <i class="fa-solid fa-shield-halved"></i> Hub do Clube: Atlético Horizonte FC & Vôlei
+                        </button>
+                        <button onclick="switchMainSection('my-profile')" id="nav-my-profile" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 text-slate-300 hover:text-white bg-navy-950 border border-slate-800 transition">
+                            <i class="fa-solid fa-id-card text-emerald-400"></i> <span id="nav-my-profile-label">Meu Currículo Vivo</span>
+                            <span id="unread-eval-dot" class="hidden w-2.5 h-2.5 rounded-full bg-orange-400 animate-ping"></span>
+                        </button>
+                    </div>
+
+                    <!-- Indicador de Engajamento & Frequência (%) -->
+                    <div class="flex items-center gap-3 bg-navy-950 px-4 py-2 rounded-xl border border-slate-800">
+                        <div class="text-right">
+                            <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Engajamento & Frequência</span>
+                            <span id="mini-engagement-status" class="text-xs sm:text-sm font-bold text-slate-300">0% • Zerado / Iniciando</span>
+                        </div>
+                        <div class="w-11 h-11 rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-display font-extrabold text-xs">
+                            <span id="mini-engagement-pct">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================================================== -->
+                <!-- SEÇÃO A: HUB OFICIAL DO CLUBE (ATLÉTICO HORIZONTE)    -->
+                <!-- ===================================================== -->
+                <section id="section-club-hub" class="space-y-6">
+                    
+                    <!-- Banner Oficial do Clube Verificado -->
+                    <div class="relative rounded-3xl overflow-hidden bg-navy-900 border border-slate-800 shadow-2xl">
+                        <div class="h-32 sm:h-40 bg-gradient-to-r from-emerald-600/30 via-navy-850 to-navy-950 relative overflow-hidden">
+                            <div class="absolute inset-0 opacity-15 flex items-center justify-around text-7xl text-emerald-400">
+                                <i class="fa-solid fa-futbol"></i>
+                                <i class="fa-solid fa-volleyball"></i>
+                                <i class="fa-solid fa-basketball"></i>
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="px-6 pb-6 -mt-12 relative space-y-5">
+                            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                                <div class="flex flex-col sm:flex-row sm:items-end gap-4">
+                                    <div class="w-24 h-24 rounded-2xl bg-navy-950 border-4 border-navy-900 shadow-xl flex flex-col items-center justify-center text-emerald-400 relative">
+                                        <i class="fa-solid fa-shield-halved text-4xl"></i>
+                                        <span class="font-display font-extrabold text-xs tracking-widest mt-1 text-white">A.H.F.C.</span>
+                                    </div>
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white">Atlético Horizonte FC & Vôlei</h1>
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                                                <i class="fa-solid fa-circle-check"></i> Conta Oficial Verificada
+                                            </span>
+                                        </div>
+                                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Hub Central de Categorias de Base • Captação Nacional & Formação de Atletas</p>
+                                        <div class="flex flex-wrap items-center gap-4 mt-2 text-xs text-slate-400">
+                                            <span><i class="fa-solid fa-users text-emerald-400 mr-1"></i> <strong class="text-white">18.450</strong> jovens no grupo</span>
+                                            <span><i class="fa-solid fa-medal text-orange-400 mr-1"></i> <strong class="text-white">54</strong> revelados ao profissional</span>
+                                            <span><i class="fa-solid fa-location-dot text-emerald-400 mr-1"></i> CT Horizonte • MG</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Seletor Rápido de Modalidade do Hub -->
+                                <div class="flex flex-wrap items-center gap-1.5 bg-navy-950 p-1.5 rounded-xl border border-slate-800">
+                                    <span class="text-[11px] font-bold text-slate-400 px-2">Modalidade:</span>
+                                    <button onclick="setHubSportFilter('all')" class="hub-sport-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-navy-950 transition" data-sport="all">Todos</button>
+                                    <button onclick="setHubSportFilter('Futebol')" class="hub-sport-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition" data-sport="Futebol">Futebol</button>
+                                    <button onclick="setHubSportFilter('Vôlei')" class="hub-sport-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition" data-sport="Vôlei">Vôlei</button>
+                                    <button onclick="setHubSportFilter('Basquete')" class="hub-sport-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition" data-sport="Basquete">Basquete</button>
+                                    <button onclick="setHubSportFilter('Futsal')" class="hub-sport-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition" data-sport="Futsal">Futsal</button>
+                                </div>
+                            </div>
+
+                            <!-- Abas Estratégicas do Clube -->
+                            <div class="border-t border-slate-800 pt-2 flex overflow-x-auto gap-2">
+                                <button onclick="switchHubTab('peneiras')" id="tab-peneiras" class="hub-tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-emerald-400 text-emerald-400 whitespace-nowrap flex items-center gap-2">
+                                    <i class="fa-solid fa-calendar-check"></i> 1. Mural de Peneiras e Seletivas
+                                </button>
+                                <button onclick="switchHubTab('desafios')" id="tab-desafios" class="hub-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap flex items-center gap-2">
+                                    <i class="fa-solid fa-video"></i> 2. Desafios da Semana (Remoto)
+                                </button>
+                                <button onclick="switchHubTab('academia')" id="tab-academia" class="hub-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap flex items-center gap-2">
+                                    <i class="fa-solid fa-graduation-cap"></i> 3. Trilha de Evolução (Academia)
+                                </button>
+                                <button onclick="switchHubTab('comunidade')" id="tab-comunidade" class="hub-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap flex items-center gap-2">
+                                    <i class="fa-solid fa-comments"></i> 4. Comunidade & Fórum
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ABA 1: MURAL DE PENEIRAS E SELETIVAS -->
+                    <div id="content-peneiras" class="hub-tab-content space-y-5">
+                        <div class="glass-card p-4 rounded-2xl space-y-3">
+                            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+                                <span class="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-filter text-emerald-400"></i> Filtrar Peneiras Oficiais:
+                                </span>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1 max-w-3xl">
+                                    <select id="filter-sport" onchange="renderTryouts()" class="bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-200 focus:border-emerald-500 focus:outline-none">
+                                        <option value="all">Todas as Modalidades</option>
+                                        <option value="Futebol">⚽ Futebol de Campo</option>
+                                        <option value="Vôlei">🏐 Vôlei</option>
+                                        <option value="Basquete">🏀 Basquete</option>
+                                        <option value="Futsal">👟 Futsal</option>
+                                    </select>
+                                    <select id="filter-category" onchange="renderTryouts()" class="bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-200 focus:border-emerald-500 focus:outline-none">
+                                        <option value="all">Todas Categorias (Sub-13 a Sub-20)</option>
+                                        <option value="Sub-13">Sub-13</option>
+                                        <option value="Sub-15">Sub-15</option>
+                                        <option value="Sub-17">Sub-17</option>
+                                        <option value="Sub-20">Sub-20</option>
+                                    </select>
+                                    <select id="filter-position" onchange="renderTryouts()" class="bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-200 focus:border-emerald-500 focus:outline-none">
+                                        <option value="all">Todas as Posições</option>
+                                        <option value="Meia / Atacante">Meia / Atacante</option>
+                                        <option value="Ponteiro / Levantador">Ponteiro / Levantador</option>
+                                        <option value="Zagueiro / Lateral">Zagueiro / Lateral</option>
+                                        <option value="Ala / Armador">Ala / Armador</option>
+                                        <option value="Fixo / Pivô">Fixo / Pivô</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+                                <div class="relative flex-1">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-2.5 text-slate-500 text-xs"></i>
+                                    <input id="filter-tryout-search" oninput="renderTryouts()" type="text" placeholder="Buscar peneira por título, local ou data..." class="w-full bg-navy-950 border border-slate-700 rounded-xl pl-9 pr-3 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none">
+                                </div>
+                                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 cursor-pointer select-none">
+                                    <input id="filter-tryout-only-mine" onchange="renderTryouts()" type="checkbox" class="rounded border-slate-700 bg-navy-950 text-emerald-500 focus:ring-emerald-500">
+                                    <span>Mostrar apenas minhas inscrições</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="tryouts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                    </div>
+
+                    <!-- ABA 2: DESAFIOS DA SEMANA (AVALIAÇÃO REMOTA) -->
+                    <div id="content-desafios" class="hub-tab-content hidden space-y-6">
+                        <div class="glass-card rounded-3xl overflow-hidden border border-emerald-500/30 grid grid-cols-1 lg:grid-cols-5">
+                            <div class="lg:col-span-2 bg-gradient-to-br from-navy-850 to-navy-950 p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-800">
+                                <div class="space-y-3">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-500/20 text-orange-400 text-xs font-bold">
+                                        <i class="fa-solid fa-fire"></i> Desafio Oficial da Semana
+                                    </span>
+                                    <h3 id="active-challenge-title" class="font-display font-extrabold text-xl text-white">Desafio de Agilidade e Controle em Espaço Reduzido</h3>
+                                    <p id="active-challenge-desc" class="text-xs text-slate-300 leading-relaxed">
+                                        <strong>Instrução do Preparador Físico (Prof. Marcos Vinícius):</strong> Monte um quadrado de 2x2 metros com cones ou garrafas. Execute 25 toques rápidos alternando os pés/mãos e finalize com passe preciso no alvo em menos de 35 segundos.
+                                    </p>
+                                </div>
+                                <div class="mt-4 bg-navy-950 rounded-2xl p-4 border border-slate-800 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <button onclick="showToast('Reproduzindo vídeo demonstrativo do Preparador Físico...')" class="w-10 h-10 rounded-full bg-emerald-500 text-navy-950 flex items-center justify-center shadow hover:scale-105 transition">
+                                            <i class="fa-solid fa-play ml-0.5"></i>
+                                        </button>
+                                        <div>
+                                            <p class="text-xs font-bold text-white">Assistir Demonstração</p>
+                                            <p class="text-[11px] text-slate-400">0:42 • Comissão Técnica</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-bold text-emerald-400">+10% Frequência Site</span>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-3 p-6 space-y-4">
+                                <div>
+                                    <h4 class="font-display font-bold text-lg text-white">Enviar Meu Vídeo Gravado para os Olheiros</h4>
+                                    <p class="text-xs text-slate-400">Seu envio ficará salvo no sistema e aparecerá imediatamente na Fila de Avaliação do Clube/Olheiro.</p>
+                                </div>
+
+                                <form onsubmit="submitChallengeForm(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="sm:col-span-2">
+                                        <label class="text-xs font-semibold text-slate-300 block mb-1">Título do Seu Vídeo</label>
+                                        <input id="chal-input-title" type="text" required placeholder="Ex: Controle de Bola e Agilidade 2x2m" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-semibold text-slate-300 block mb-1">Modalidade</label>
+                                        <select id="chal-input-sport" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+                                            <option value="Futebol">Futebol</option>
+                                            <option value="Vôlei">Vôlei</option>
+                                            <option value="Basquete">Basquete</option>
+                                            <option value="Futsal">Futsal</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-semibold text-slate-300 block mb-1">Fundamento Principal</label>
+                                        <select id="chal-input-skill" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+                                            <option value="Agilidade & Controle">Agilidade & Controle</option>
+                                            <option value="Finalizações">Finalizações</option>
+                                            <option value="Passes Decisivos">Passes Decisivos</option>
+                                            <option value="Saque / Recepção">Saque / Recepção</option>
+                                        </select>
+                                    </div>
+                                    <div class="sm:col-span-2 flex items-center justify-between pt-2">
+                                        <span id="chal-submit-status" class="text-xs text-slate-400">
+                                            Status atual: <strong class="text-orange-400">Pronto para envio</strong>
+                                        </span>
+                                        <button id="btn-submit-challenge" type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20 flex items-center gap-2">
+                                            <i class="fa-solid fa-cloud-arrow-up"></i> Enviar Vídeo Agora
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ABA 3: TRILHA DE EVOLUÇÃO (ACADEMIA DIGITAL) -->
+                    <div id="content-academia" class="hub-tab-content hidden space-y-5">
+                        <div class="glass-card p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-white">Academia Digital Atlético Horizonte</h3>
+                                <p class="text-xs text-slate-400">Conclua as aulas da equipe multidisciplinar (+10% de Frequência no Site por módulo concluído).</p>
+                            </div>
+                            <div class="w-full sm:w-64">
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span class="text-slate-300">Progresso na Trilha</span>
+                                    <span id="academy-progress-text" class="text-emerald-400">0% (0/3)</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden border border-slate-800">
+                                    <div id="academy-progress-bar" class="h-full bg-emerald-500 transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="academy-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+                    </div>
+
+                    <!-- ABA 4: COMUNIDADE / FÓRUM INTERATIVO -->
+                    <div id="content-comunidade" class="hub-tab-content hidden space-y-5">
+                        <div class="glass-card p-5 rounded-2xl space-y-3">
+                            <h3 class="font-bold text-sm sm:text-base text-white flex items-center gap-2">
+                                <i class="fa-solid fa-comments text-emerald-400"></i> Pergunte aos Atletas da Base e Comissão Técnica
+                            </h3>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <input id="forum-input" type="text" placeholder="Escreva sua dúvida sobre peneiras, treinos ou rotina no CT..." class="flex-1 bg-navy-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none">
+                                <button onclick="postForumQuestion()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-xs sm:text-sm transition whitespace-nowrap">
+                                    Publicar Pergunta
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="forum-list" class="space-y-4"></div>
+                    </div>
+
+                </section>
+
+                <!-- ===================================================== -->
+                <!-- SEÇÃO B: PERFIL DO JOVEM ATLETA ("CURRÍCULO VIVO")    -->
+                <!-- ===================================================== -->
+                <section id="section-my-profile" class="hidden space-y-6">
+
+                    <!-- Resumo de Engajamento, Frequência no Site (45%) e Peladas (55%) -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- Card 1: Engajamento Geral -->
+                        <div class="glass-card p-5 rounded-3xl border border-emerald-500/25 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Engajamento Geral</span>
+                                <span id="profile-activity-level" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300">Zerado / Iniciando</span>
+                            </div>
+                            <div class="flex items-end justify-between">
+                                <span id="profile-engagement-pct" class="font-display font-extrabold text-3xl text-white">0%</span>
+                                <span class="text-[11px] text-slate-400">Site 45% + Peladas 55%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden border border-slate-800">
+                                <div id="profile-engagement-bar" class="h-full bg-gradient-to-r from-emerald-500 to-lime-400 transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 leading-relaxed">
+                                Fórmula: <code class="text-emerald-300">FrequênciaSite * 0,45 + VivênciaPeladas * 0,55</code> (máx. 100%).
+                            </p>
+                        </div>
+
+                        <!-- Card 2: Frequência no Site (Peso 45%) -->
+                        <div class="glass-card p-5 rounded-3xl border border-slate-800 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Frequência no Site (45%)</span>
+                                <span id="profile-site-freq-pct" class="font-display font-extrabold text-xl text-white">0%</span>
+                            </div>
+                            <p id="profile-site-freq-summary" class="text-xs text-slate-300">
+                                0 check-ins de presença • 0 módulos • 0 interações
+                            </p>
+                            <button id="btn-checkin-today" onclick="registerDailyCheckin()" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-navy-950 font-extrabold text-xs flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-calendar-day"></i> Registrar Presença Hoje (+15% Frequência)
+                            </button>
+                        </div>
+
+                        <!-- Card 3: Vivência em Peladas & Jogos (Peso 55%) -->
+                        <div class="glass-card p-5 rounded-3xl border border-slate-800 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-orange-400">Vivência em Peladas (55%)</span>
+                                <span id="profile-pelada-pct" class="font-display font-extrabold text-xl text-white">0%</span>
+                            </div>
+                            <p id="profile-pelada-summary" class="text-xs text-slate-300">
+                                0 peladas/jogos registrados (+15% de vivência por jogo)
+                            </p>
+                            <a href="#peladas-manager" class="w-full py-2.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/40 font-bold text-xs flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-futbol"></i> Registrar ou Ver Peladas
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Ficha Técnica Completa Editável -->
+                        <div class="glass-card p-6 rounded-3xl space-y-5 lg:col-span-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Currículo Vivo & Cadastro</span>
+                                <button onclick="toggleEditProfile()" id="btn-edit-profile" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                                    <i class="fa-solid fa-pen mr-1"></i> Preencher / Editar
+                                </button>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+                                <div id="profile-avatar-box" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-lime-500 flex items-center justify-center font-display font-extrabold text-2xl text-navy-950 shadow-lg">
+                                    --
+                                </div>
+                                <div>
+                                    <h2 id="profile-name-title" class="font-display font-extrabold text-2xl text-white">Atleta</h2>
+                                    <p id="profile-pos-subtitle" class="text-xs sm:text-sm text-amber-400 font-semibold">Cadastro pendente de preenchimento</p>
+                                    <p id="profile-sport-subtitle" class="text-xs text-slate-400 mt-0.5"><i class="fa-solid fa-trophy mr-1"></i> Modalidade: --</p>
+                                </div>
+                            </div>
+
+                            <div id="profile-completeness-box" class="p-3 rounded-xl bg-navy-950 border border-slate-800 text-xs">
+                                <div class="flex items-center justify-between font-bold mb-1">
+                                    <span class="text-slate-300">Completude do Cadastro</span>
+                                    <span id="profile-completeness-pct" class="text-amber-400">0%</span>
+                                </div>
+                                <p id="profile-missing-fields" class="text-[11px] text-slate-400">
+                                    Pendente: Posição principal, Posição secundária, Altura, Peso, Pé/Mão dominante e Histórico.
+                                </p>
+                            </div>
+
+                            <!-- Visualização da Ficha -->
+                            <div id="profile-specs-view" class="grid grid-cols-2 gap-3">
+                                <div class="bg-navy-950 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-[11px] text-slate-400 block">Idade</span>
+                                    <span id="spec-age" class="font-bold text-sm text-white">Não informada</span>
+                                </div>
+                                <div class="bg-navy-950 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-[11px] text-slate-400 block">Altura / Peso</span>
+                                    <span id="spec-body" class="font-bold text-sm text-slate-400">Não informado</span>
+                                </div>
+                                <div class="bg-navy-950 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-[11px] text-slate-400 block">Pé / Mão Dominante</span>
+                                    <span id="spec-foot" class="font-bold text-sm text-slate-400">Não informado</span>
+                                </div>
+                                <div class="bg-navy-950 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-[11px] text-slate-400 block">Posição Principal / Sec.</span>
+                                    <span id="spec-sec-pos" class="font-bold text-sm text-slate-400">Não informada</span>
+                                </div>
+                                <div class="col-span-2 bg-navy-950 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-[11px] text-slate-400 block">Histórico (Escolinhas & Peladas)</span>
+                                    <span id="spec-history" class="text-xs text-slate-400 mt-1 block">Nenhum histórico preenchido ainda.</span>
+                                </div>
+                            </div>
+
+                            <!-- Formulário de Edição -->
+                            <form id="profile-specs-edit" onsubmit="saveProfileSpecs(event)" class="hidden space-y-3">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="text-[11px] text-slate-400">Posição Principal</label>
+                                        <input id="input-primary-pos" type="text" placeholder="Ex: Meia, Ponteiro..." class="w-full bg-navy-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                                    </div>
+                                    <div>
+                                        <label class="text-[11px] text-slate-400">Posição Secundária</label>
+                                        <input id="input-sec-pos" type="text" placeholder="Ex: Ponta, Líbero..." class="w-full bg-navy-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div>
+                                        <label class="text-[11px] text-slate-400">Altura (m)</label>
+                                        <input id="input-height" type="number" step="0.01" placeholder="1.78" class="w-full bg-navy-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                                    </div>
+                                    <div>
+                                        <label class="text-[11px] text-slate-400">Peso (kg)</label>
+                                        <input id="input-weight" type="number" placeholder="68" class="w-full bg-navy-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                                    </div>
+                                    <div>
+                                        <label class="text-[11px] text-slate-400">Pé / Mão</label>
+                                        <select id="input-foot" class="w-full bg-navy-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
+                                            <option value="">Selecione</option>
+                                            <option value="Destro">Destro</option>
+                                            <option value="Canhoto">Canhoto</option>
+                                            <option value="Ambidestro">Ambidestro</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="text-[11px] text-slate-400">Histórico em Escolinhas / Campeonatos</label>
+                                    <textarea id="input-history" rows="2" placeholder="Ex: Escolinha do bairro, campeonatos amadores..." class="w-full bg-navy-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white"></textarea>
+                                </div>
+                                <button type="submit" class="w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-xs">
+                                    Salvar Ficha Técnica (+10% Frequência)
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Linha do Tempo Transparente + Selos de Gamificação -->
+                        <div class="lg:col-span-2 space-y-6">
+                            
+                            <!-- PAINEL TRANSPARENTE: STATUS DE AVALIAÇÃO (LINHA DO TEMPO) -->
+                            <div class="glass-card p-6 rounded-3xl space-y-5 border border-emerald-500/20">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                                            <i class="fa-solid fa-timeline text-emerald-400"></i> Status de Avaliação (Linha do Tempo ao Vivo)
+                                        </h3>
+                                        <p class="text-xs text-slate-400">Acompanhe cada etapa da sua avaliação pelo Atlético Horizonte FC & Vôlei.</p>
+                                    </div>
+                                    <span id="timeline-overall-badge" class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-bold">
+                                        Em Andamento
+                                    </span>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3" id="evaluation-timeline-steps"></div>
+
+                                <div id="scout-feedback-box" class="hidden bg-emerald-500/10 border border-emerald-500/40 rounded-2xl p-4 space-y-1.5">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-extrabold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                                            <i class="fa-solid fa-clipboard-check"></i> Feedback Técnico Oficial • Atlético Horizonte
+                                        </span>
+                                        <span class="text-[11px] text-slate-400">Comissão Técnica</span>
+                                    </div>
+                                    <p id="scout-feedback-text" class="text-xs sm:text-sm text-white leading-relaxed"></p>
+                                </div>
+                            </div>
+
+                            <!-- SELOS DE CONQUISTA E ENGAJAMENTO -->
+                            <div class="glass-card p-6 rounded-3xl space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-award text-orange-400"></i> Selos de Conquista e Frequência
+                                    </h3>
+                                    <span id="xp-display-profile" class="text-xs font-bold text-emerald-400">0/3 selos desbloqueados</span>
+                                </div>
+                                <div id="athlete-badges-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- REGISTRO DE PELADAS & JOGOS (PESO 55% NO ENGAJAMENTO) -->
+                    <div id="peladas-manager" class="glass-card p-6 rounded-3xl space-y-5 border border-orange-500/20">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-futbol text-orange-400"></i> Peladas & Jogos Registrados
+                                </h3>
+                                <p class="text-xs text-slate-400">Cada pelada/jogo registrado aumenta a Vivência em Peladas em <strong class="text-orange-400">+15%</strong> (até 100% nesse eixo) e atualiza seu currículo.</p>
+                            </div>
+                            <span id="peladas-count-badge" class="px-3 py-1 rounded-full bg-orange-500/15 text-orange-300 border border-orange-500/30 text-xs font-bold self-start">
+                                0 peladas registradas
+                            </span>
+                        </div>
+
+                        <form onsubmit="addPeladaRecord(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-navy-950 p-4 rounded-2xl border border-slate-800">
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">Local (Quadra / Campinho)</label>
+                                <input id="pelada-place" type="text" required placeholder="Ex: Campinho do Bairro" class="w-full bg-navy-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">Data do Jogo</label>
+                                <input id="pelada-date" type="date" required class="w-full bg-navy-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">Tipo de Jogo</label>
+                                <select id="pelada-type" class="w-full bg-navy-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                                    <option value="Pelada de Bairro">Pelada de Bairro</option>
+                                    <option value="Rachão">Rachão</option>
+                                    <option value="Amistoso">Amistoso</option>
+                                    <option value="Torneio">Torneio</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">Duração (min)</label>
+                                <input id="pelada-duration" type="number" min="15" max="180" value="60" required class="w-full bg-navy-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">Resumo / Autoavaliação</label>
+                                <input id="pelada-notes" type="text" required placeholder="Ex: 2 assistências e bom ritmo" class="w-full bg-navy-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-5 flex justify-end">
+                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-navy-950 font-extrabold text-xs flex items-center gap-2 transition">
+                                    <i class="fa-solid fa-plus-circle"></i> Registrar Pelada / Jogo (+15% Vivência em Peladas)
+                                </button>
+                            </div>
+                        </form>
+
+                        <div id="peladas-list" class="space-y-3"></div>
+                    </div>
+
+                    <!-- VITRINE DE LANCES (HIGHLIGHTS) -->
+                    <div class="glass-card p-6 rounded-3xl space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-film text-emerald-400"></i> Vitrine de Lances (Highlights)
+                                </h3>
+                                <p class="text-xs text-slate-400">Organizados por fundamentos técnicos para avaliação rápida dos olheiros.</p>
+                            </div>
+                            <button onclick="openAddHighlightModal()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-xs flex items-center gap-2 transition self-start">
+                                <i class="fa-solid fa-plus"></i> Adicionar Novo Lance
+                            </button>
+                        </div>
+                        <div id="highlights-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+                    </div>
+
+                </section>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 2. PAINEL EXCLUSIVO DO CLUBE / OLHEIRO                    -->
+            <!-- ========================================================= -->
+            <div id="view-scout" class="hidden space-y-6">
+                
+                <!-- Cabeçalho do Olheiro -->
+                <div class="glass-card p-6 rounded-3xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-l-4 border-l-orange-400">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-orange-500/20 text-orange-400 text-xs font-bold uppercase">Painel de Captação & Gestão</span>
+                            <span id="scout-club-location" class="text-xs text-slate-400">Atlético Horizonte FC & Vôlei • MG</span>
+                        </div>
+                        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1">Central de Captação da Base</h1>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Avalie atletas cadastrados, analise vídeos dos desafios semanais, conceda selos e publique novas seletivas.</p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="bg-navy-950 p-3 rounded-2xl border border-slate-800">
+                            <span class="font-display font-extrabold text-2xl text-white block" id="scout-stat-total">0</span>
+                            <span class="text-[11px] text-slate-400">Atletas</span>
+                        </div>
+                        <div class="bg-navy-950 p-3 rounded-2xl border border-slate-800">
+                            <span class="font-display font-extrabold text-2xl text-orange-400 block" id="scout-stat-featured">0</span>
+                            <span class="text-[11px] text-slate-400">Destaques</span>
+                        </div>
+                        <div class="bg-navy-950 p-3 rounded-2xl border border-slate-800">
+                            <span class="font-display font-extrabold text-2xl text-emerald-400 block" id="scout-stat-approved">0</span>
+                            <span class="text-[11px] text-slate-400">2ª Fase</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Abas do Painel do Clube/Olheiro -->
+                <div class="flex overflow-x-auto gap-2 bg-navy-900/90 p-2 rounded-2xl border border-slate-800">
+                    <button onclick="switchScoutTab('talents')" id="scout-tab-talents" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-navy-950 whitespace-nowrap flex items-center gap-2 transition">
+                        <i class="fa-solid fa-users-viewfinder"></i> Banco de Talentos & Vídeos
+                    </button>
+                    <button onclick="switchScoutTab('publish')" id="scout-tab-publish" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white whitespace-nowrap flex items-center gap-2 transition">
+                        <i class="fa-solid fa-bullhorn text-orange-400"></i> Publicar Nova Peneira / Desafio
+                    </button>
+                    <button onclick="switchScoutTab('registrations')" id="scout-tab-registrations" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white whitespace-nowrap flex items-center gap-2 transition">
+                        <i class="fa-solid fa-clipboard-list text-emerald-400"></i> Gestão de Inscritos
+                    </button>
+                </div>
+
+                <!-- SUB-ABA OLHEIRO 1: BANCO DE TALENTOS & FILA DE VÍDEOS -->
+                <div id="scout-section-talents" class="space-y-6">
+                    <!-- Filtros Avançados -->
+                    <div class="glass-card p-5 rounded-2xl space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <span class="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-sliders text-emerald-400"></i> Filtros Precisos de Busca
+                            </span>
+                            <div class="flex items-center gap-3">
+                                <div class="relative w-full sm:w-64">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-2 text-slate-500 text-xs"></i>
+                                    <input id="scout-filter-search" oninput="renderScoutCandidates()" type="text" placeholder="Buscar atleta ou posição..." class="w-full bg-navy-950 border border-slate-700 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none">
+                                </div>
+                                <button onclick="resetScoutFilters()" class="text-xs text-slate-400 hover:text-white underline whitespace-nowrap">Limpar filtros</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">Modalidade</label>
+                                <select id="scout-filter-sport" onchange="renderScoutCandidates()" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white">
+                                    <option value="all">Todas</option>
+                                    <option value="Futebol">Futebol</option>
+                                    <option value="Vôlei">Vôlei</option>
+                                    <option value="Basquete">Basquete</option>
+                                    <option value="Futsal">Futsal</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">Categoria</label>
+                                <select id="scout-filter-cat" onchange="renderScoutCandidates()" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white">
+                                    <option value="all">Todas</option>
+                                    <option value="Sub-13">Sub-13</option>
+                                    <option value="Sub-15">Sub-15</option>
+                                    <option value="Sub-17">Sub-17</option>
+                                    <option value="Sub-20">Sub-20</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">Altura Mínima</label>
+                                <select id="scout-filter-height" onchange="renderScoutCandidates()" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white">
+                                    <option value="0">Qualquer altura</option>
+                                    <option value="1.75">&gt; 1,75m</option>
+                                    <option value="1.80">&gt; 1,80m</option>
+                                    <option value="1.85">&gt; 1,85m</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">Pé / Mão Dominante</label>
+                                <select id="scout-filter-foot" onchange="renderScoutCandidates()" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white">
+                                    <option value="all">Todos</option>
+                                    <option value="Canhoto">Canhoto</option>
+                                    <option value="Destro">Destro</option>
+                                    <option value="Ambidestro">Ambidestro</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-slate-400 block mb-1">Status / Selo</label>
+                                <select id="scout-filter-badge" onchange="renderScoutCandidates()" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white">
+                                    <option value="all">Todos os perfis</option>
+                                    <option value="Desafio Enviado">Desafio Enviado</option>
+                                    <option value="Destaque Técnico">Destaque Técnico</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Jovens Talentos -->
+                    <div id="scout-candidates-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+                </div>
+
+                <!-- SUB-ABA OLHEIRO 2: PUBLICAR NOVA PENEIRA OU DESAFIO -->
+                <div id="scout-section-publish" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Criar Nova Peneira -->
+                    <div class="glass-card p-6 rounded-3xl space-y-4">
+                        <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-plus text-emerald-400"></i> Publicar Nova Peneira Oficial
+                        </h3>
+                        <form onsubmit="publishNewTryout(event)" class="space-y-3">
+                            <div>
+                                <label class="text-xs text-slate-300 block mb-1">Título da Seletiva</label>
+                                <input id="new-tryout-title" type="text" required placeholder="Ex: Seletiva Sub-17 Atacantes e Meias" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="text-xs text-slate-300 block mb-1">Modalidade</label>
+                                    <select id="new-tryout-sport" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                                        <option value="Futebol">Futebol</option>
+                                        <option value="Vôlei">Vôlei</option>
+                                        <option value="Basquete">Basquete</option>
+                                        <option value="Futsal">Futsal</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-300 block mb-1">Categoria</label>
+                                    <select id="new-tryout-cat" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                                        <option value="Sub-13">Sub-13</option>
+                                        <option value="Sub-15">Sub-15</option>
+                                        <option value="Sub-17" selected>Sub-17</option>
+                                        <option value="Sub-20">Sub-20</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="text-xs text-slate-300 block mb-1">Posição Alvo</label>
+                                    <select id="new-tryout-pos" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                                        <option value="Meia / Atacante">Meia / Atacante</option>
+                                        <option value="Ponteiro / Levantador">Ponteiro / Levantador</option>
+                                        <option value="Zagueiro / Lateral">Zagueiro / Lateral</option>
+                                        <option value="Ala / Armador">Ala / Armador</option>
+                                        <option value="Fixo / Pivô">Fixo / Pivô</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-300 block mb-1">Vagas Disponíveis</label>
+                                    <input id="new-tryout-spots" type="number" min="1" max="100" value="20" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="text-xs text-slate-300 block mb-1">Data e Horário</label>
+                                    <input id="new-tryout-date" type="text" required value="25/01/2027 • 08h30" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-300 block mb-1">Local do CT</label>
+                                    <input id="new-tryout-loc" type="text" required value="CT Horizonte • Campo Oficial" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm transition">
+                                Publicar Peneira no Mural Oficial
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Atualizar Desafio da Semana -->
+                    <div class="glass-card p-6 rounded-3xl space-y-4">
+                        <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                            <i class="fa-solid fa-fire text-orange-400"></i> Atualizar Desafio Técnico da Semana
+                        </h3>
+                        <form onsubmit="publishNewChallenge(event)" class="space-y-3">
+                            <div>
+                                <label class="text-xs text-slate-300 block mb-1">Título do Desafio</label>
+                                <input id="new-chal-title" type="text" required value="Desafio de Agilidade e Controle em Espaço Reduzido" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-300 block mb-1">Instruções Técnicas para os Jovens</label>
+                                <textarea id="new-chal-desc" rows="4" required class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">Monte um quadrado de 2x2 metros com cones ou garrafas. Execute 25 toques rápidos alternando os pés/mãos e finalize com passe preciso no alvo em menos de 35 segundos.</textarea>
+                            </div>
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-navy-950 font-extrabold text-xs sm:text-sm transition">
+                                Atualizar Desafio para Todos os Atletas
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- SUB-ABA OLHEIRO 3: GESTÃO DE INSCRITOS -->
+                <div id="scout-section-registrations" class="hidden glass-card p-6 rounded-3xl space-y-4">
+                    <h3 class="font-display font-bold text-lg text-white">Jovens Inscritos nas Seletivas com Passe QR Code</h3>
+                    <div id="scout-registrations-list" class="divide-y divide-slate-800"></div>
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-navy-950 border-t border-slate-900 py-5 px-4 mt-10">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <div>
+                    <strong class="text-slate-300">BaseConnect</strong> • A ponte direta entre o talento da arquibancada e o campo profissional.
+                </div>
+                <div>Atlético Horizonte FC & Vôlei • Plataforma de Captação & Base</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAIS INTERATIVOS (PASSE QR CODE & NOVO LANCE)           -->
+    <!-- ========================================================= -->
+
+    <!-- Modal: Passe Oficial de Peneira com QR Code -->
+    <div id="modal-qrcode" class="hidden fixed inset-0 z-50 bg-navy-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-navy-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+            <button onclick="closeModal('modal-qrcode')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center space-y-1">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mx-auto mb-2">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl text-white">Passe Oficial de Peneira</h3>
+                <p class="text-xs text-slate-400">Inscrição confirmada! Apresente o QR Code na entrada do CT.</p>
+            </div>
+
+            <!-- Ticket Visual com QR Code SVG -->
+            <div class="bg-slate-50 text-navy-950 rounded-2xl p-5 space-y-4 shadow-inner">
+                <div class="flex items-center justify-between border-b border-dashed border-slate-300 pb-3">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 block">Atlético Horizonte FC & Vôlei</span>
+                        <h4 id="qr-tryout-title" class="font-bold text-sm leading-tight">Seletiva Sub-17 Futebol de Campo</h4>
+                    </div>
+                    <span class="px-2 py-1 rounded bg-emerald-600 text-white text-[10px] font-extrabold">CONFIRMADO</span>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="w-24 h-24 bg-white p-2 rounded-xl border border-slate-300 shrink-0 flex items-center justify-center">
+                        <svg viewBox="0 0 100 100" class="w-full h-full fill-navy-950">
+                            <rect x="8" y="8" width="26" height="26" rx="3"/>
+                            <rect x="13" y="13" width="16" height="16" fill="white"/>
+                            <rect x="17" y="17" width="8" height="8"/>
+                            
+                            <rect x="66" y="8" width="26" height="26" rx="3"/>
+                            <rect x="71" y="13" width="16" height="16" fill="white"/>
+                            <rect x="75" y="17" width="8" height="8"/>
+
+                            <rect x="8" y="66" width="26" height="26" rx="3"/>
+                            <rect x="13" y="71" width="16" height="16" fill="white"/>
+                            <rect x="17" y="75" width="8" height="8"/>
+
+                            <rect x="42" y="10" width="8" height="10"/>
+                            <rect x="54" y="18" width="6" height="16"/>
+                            <rect x="40" y="40" width="20" height="20" rx="3"/>
+                            <rect x="10" y="44" width="22" height="8"/>
+                            <rect x="68" y="44" width="24" height="8"/>
+                            <rect x="44" y="68" width="10" height="24"/>
+                            <rect x="64" y="64" width="14" height="14"/>
+                            <rect x="82" y="80" width="10" height="12"/>
+                        </svg>
+                    </div>
+                    <div class="text-xs space-y-1">
+                        <p id="qr-athlete-name"><span class="text-slate-500">Atleta:</span> <strong>Lucas Silva (16 anos)</strong></p>
+                        <p id="qr-athlete-specs"><span class="text-slate-500">Perfil:</span> <strong>Canhoto • 1,78m</strong></p>
+                        <p id="qr-tryout-date"><span class="text-slate-500">Data:</span> <strong>20/12/2026 • 08h30</strong></p>
+                        <div class="flex items-center gap-1.5 mt-1">
+                            <span id="qr-protocol-code" class="font-mono text-[11px] bg-slate-200 px-2 py-0.5 rounded font-bold">PROT: #BC-2026-9482</span>
+                            <button type="button" onclick="copyQrProtocol()" title="Copiar protocolo" class="px-2 py-0.5 rounded bg-navy-900 text-white text-[10px] font-bold hover:bg-emerald-700 transition">
+                                Copiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checklist Pré-Peneira -->
+                <div class="bg-slate-100 rounded-xl p-3 text-[11px] text-slate-700 space-y-1 border border-slate-200">
+                    <p class="font-extrabold text-navy-950">Checklist obrigatório no dia:</p>
+                    <p>• Documento com foto (RG ou certidão) + autorização do responsável (se menor de 18).</p>
+                    <p>• Calçado adequado ao piso, caneleira/meião e garrafa de água individual.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="downloadQrPassTxt()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                    <i class="fa-solid fa-file-arrow-down text-emerald-400"></i> Baixar Comprovante
+                </button>
+                <button onclick="closeModal('modal-qrcode')" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition">
+                    Concluir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Adicionar Novo Lance -->
+    <div id="modal-highlight" class="hidden fixed inset-0 z-50 bg-navy-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-navy-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl relative">
+            <button onclick="closeModal('modal-highlight')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="font-display font-extrabold text-xl text-white">Adicionar Lance na Vitrine</h3>
+
+            <form onsubmit="addNewHighlight(event)" class="space-y-4">
+                <div>
+                    <label class="text-xs font-semibold text-slate-300 block mb-1">Título do Lance</label>
+                    <input id="hl-title" type="text" required placeholder="Ex: Chute colocado no ângulo - Torneio Sub-17" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-300 block mb-1">Fundamento Técnico</label>
+                    <select id="hl-tag" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                        <option value="Finalizações">Finalizações</option>
+                        <option value="Passes Decisivos">Passes Decisivos</option>
+                        <option value="Agilidade">Agilidade</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-300 block mb-1">Duração</label>
+                    <input id="hl-duration" type="text" value="0:25" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-sm transition">
+                    Salvar na Vitrine (+10% Frequência)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST FLUTUANTE -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- JAVASCRIPT COM PERSISTÊNCIA EM LOCALSTORAGE -->
+    <script>
+        const STORAGE_KEY = 'baseconnect_platform_v3_zero';
+        let lastQrSummary = '';
+
+        function getCategoryFromAge(age) {
+            if (!age) return 'Categoria Pendente';
+            if (age <= 13) return 'Sub-13';
+            if (age <= 15) return 'Sub-15';
+            if (age <= 17) return 'Sub-17';
+            return 'Sub-20';
+        }
+
+        function formatHeight(h) {
+            if (!h || Number(h) <= 0) return 'Não informada';
+            return Number(h).toFixed(2).replace('.', ',') + 'm';
+        }
+
+        function getTodayKey() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function computeAthleteMetrics(athlete) {
+            const checkinsCount = (athlete.checkinDates || []).length;
+            const modulesCount = (athlete.completedModules || []).length;
+            const actionsCount = athlete.engagementActionsCount || 0;
+            const peladasCount = (athlete.peladas || []).length;
+
+            const siteFreq = Math.min(100, Math.max(0, checkinsCount * 15 + modulesCount * 10 + actionsCount * 10));
+            const peladaLiving = Math.min(100, Math.max(0, peladasCount * 15));
+            const overall = Math.min(100, Math.round(siteFreq * 0.45 + peladaLiving * 0.55));
+
+            let levelLabel = 'Zerado / Iniciando';
+            if (overall >= 70) {
+                levelLabel = 'Alta Constância';
+            } else if (overall >= 35) {
+                levelLabel = 'Ritmo Ativo';
+            } else if (overall > 0) {
+                levelLabel = 'Frequência Inicial';
+            }
+
+            return {
+                siteFreq,
+                peladaLiving,
+                overall,
+                levelLabel,
+                checkinsCount,
+                modulesCount,
+                actionsCount,
+                peladasCount
+            };
+        }
+
+        function createZeroedAthleteAccount({ email, password, name, age, sport, notifications = [] }) {
+            const parsedAge = age ? parseInt(age, 10) : null;
+            return {
+                email,
+                password,
+                role: 'athlete',
+                name,
+                age: parsedAge,
+                sport: sport || 'Futebol',
+                primaryPosition: '',
+                secondaryPosition: '',
+                heightNum: null,
+                weight: null,
+                foot: '',
+                history: '',
+                checkinDates: [],
+                completedModules: [],
+                engagementActionsCount: 0,
+                peladas: [],
+                timeline: {
+                    registered: false,
+                    videoSent: false,
+                    scoutViewed: false,
+                    approvedPhase2: false
+                },
+                scoutFeedback: '',
+                featured: false,
+                badgeTag: 'Sem Selo',
+                videoTitle: 'Nenhum desafio enviado',
+                badges: [
+                    { id: 'b1', name: 'Frequência Constante', desc: '3+ check-ins no site ou 30%+ frequência', icon: 'fa-bolt', unlocked: false },
+                    { id: 'b2', name: 'Atleta de Pelada', desc: '2+ peladas/jogos registrados', icon: 'fa-futbol', unlocked: false },
+                    { id: 'b3', name: 'Destaque Técnico da Semana', desc: 'Concedido pelo Olheiro do Clube', icon: 'fa-star', unlocked: false }
+                ],
+                highlights: [],
+                registeredTryoutIds: [],
+                notifications
+            };
+        }
+
+        function syncAthleteBadges(athlete) {
+            const metrics = computeAthleteMetrics(athlete);
+            const b1 = athlete.badges.find(b => b.id === 'b1');
+            const b2 = athlete.badges.find(b => b.id === 'b2');
+            const b3 = athlete.badges.find(b => b.id === 'b3');
+
+            if (b1) b1.unlocked = metrics.checkinsCount >= 3 || metrics.siteFreq >= 30;
+            if (b2) b2.unlocked = metrics.peladasCount >= 2;
+            if (b3) b3.unlocked = Boolean(athlete.featured);
+
+            if (athlete.featured) {
+                athlete.badgeTag = 'Destaque Técnico';
+            } else if (metrics.peladasCount >= 2) {
+                athlete.badgeTag = 'Atleta de Pelada';
+            } else if (metrics.siteFreq >= 30) {
+                athlete.badgeTag = 'Frequência Constante';
+            } else if (athlete.timeline.videoSent) {
+                athlete.badgeTag = 'Desafio Enviado';
+            } else {
+                athlete.badgeTag = 'Sem Selo';
+            }
+        }
+
+        function createDefaultDatabase() {
+            return {
+                currentUserEmail: null,
+                users: [
+                    createZeroedAthleteAccount({
+                        email: 'lucas.atleta@email.com',
+                        password: '123',
+                        name: 'Lucas Silva',
+                        age: 16,
+                        sport: 'Futebol',
+                        notifications: []
+                    }),
+                    {
+                        email: 'olheiro@atleticohorizonte.com.br',
+                        password: '123',
+                        role: 'scout',
+                        name: 'Atlético Horizonte FC & Vôlei',
+                        sportsManaged: 'Futebol, Vôlei, Basquete, Futsal',
+                        city: 'Belo Horizonte / MG',
+                        jobTitle: 'Olheiro Chefe • Departamento de Base',
+                        notifications: []
+                    }
+                ],
+                tryouts: [
+                    {
+                        id: 't1',
+                        title: 'Seletiva Sub-17 Futebol de Campo - Atlético Horizonte',
+                        sport: 'Futebol',
+                        category: 'Sub-17',
+                        position: 'Meia / Atacante',
+                        date: '20/12/2026 • 08h30',
+                        location: 'CT Horizonte • Campo Oficial 1',
+                        spots: 12
+                    },
+                    {
+                        id: 't2',
+                        title: 'Peneira Sub-17 Vôlei Masculino - Atlético Horizonte',
+                        sport: 'Vôlei',
+                        category: 'Sub-17',
+                        position: 'Ponteiro / Levantador',
+                        date: '23/12/2026 • 14h00',
+                        location: 'Ginásio Poliesportivo Horizonte',
+                        spots: 18
+                    },
+                    {
+                        id: 't3',
+                        title: 'Captação Defensores Canhotos Sub-17',
+                        sport: 'Futebol',
+                        category: 'Sub-17',
+                        position: 'Zagueiro / Lateral',
+                        date: '04/01/2027 • 09h00',
+                        location: 'CT Horizonte • Campo 2',
+                        spots: 9
+                    },
+                    {
+                        id: 't4',
+                        title: 'Seletiva Aberta Basquete Base Sub-15',
+                        sport: 'Basquete',
+                        category: 'Sub-15',
+                        position: 'Ala / Armador',
+                        date: '09/01/2027 • 10h00',
+                        location: 'Arena Auxiliar A.H.F.C.',
+                        spots: 15
+                    },
+                    {
+                        id: 't5',
+                        title: 'Avaliação Técnica Futsal Sub-20',
+                        sport: 'Futsal',
+                        category: 'Sub-20',
+                        position: 'Fixo / Pivô',
+                        date: '12/01/2027 • 15h30',
+                        location: 'Quadra Coberta CT Horizonte',
+                        spots: 10
+                    }
+                ],
+                activeChallenge: {
+                    title: 'Desafio de Agilidade e Controle em Espaço Reduzido',
+                    desc: 'Instrução do Preparador Físico (Prof. Marcos Vinícius): Monte um quadrado de 2x2 metros com cones ou garrafas. Execute 25 toques rápidos alternando os pés/mãos e finalize com passe preciso no alvo em menos de 35 segundos.'
+                },
+                academyModules: [
+                    { id: 'm1', area: 'Preparação Física', title: 'Prevenção de Lesões no Joelho e Tornozelo', author: 'Prof. Marcos Vinícius (Fisiologia)', duration: '12 min' },
+                    { id: 'm2', area: 'Nutrição Esportiva', title: 'Alimentação Pré-Peneira e Hidratação', author: 'Dra. Helena Costa (Nutricionista)', duration: '9 min' },
+                    { id: 'm3', area: 'Psicologia do Esporte', title: 'Controle Emocional sob Pressão nos Testes', author: 'Dr. Tiago Prado (Psicólogo da Base)', duration: '14 min' }
+                ],
+                forumPosts: [
+                    {
+                        id: 'f1',
+                        author: 'Gabriel Souza (15)',
+                        question: 'Qual tipo de chuteira devo levar para a Seletiva Sub-17 no Campo Oficial 1 do Atlético Horizonte?',
+                        responder: 'Matheus Rocha • Volante Sub-17',
+                        answer: 'Fala Gabriel! O Campo Oficial 1 é gramado natural, então pode trazer chuteira de trava baixa/mista (FG). Não esquece de chegar 30 minutos antes com seu Passe QR Code!',
+                        likes: 21,
+                        likedBy: []
+                    },
+                    {
+                        id: 'f2',
+                        author: 'Cauã Mendes (16)',
+                        question: 'No Desafio de Agilidade e Controle em Espaço Reduzido, posso gravar no campinho de terra do bairro?',
+                        responder: 'Prof. Marcos Vinícius • Preparador Físico',
+                        answer: 'Com certeza! Avaliamos a sua coordenação motora, velocidade de raciocínio e controle de bola independente do piso. Manda ver!',
+                        likes: 34,
+                        likedBy: []
+                    }
+                ]
+            };
+        }
+
+        let db = loadDatabase();
+
+        function loadDatabase() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    return JSON.parse(raw);
+                }
+            } catch (e) {
+                console.error('Erro ao ler localStorage', e);
+            }
+            const fresh = createDefaultDatabase();
+            saveDatabase(fresh);
+            return fresh;
+        }
+
+        function saveDatabase(data = db) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            } catch (e) {
+                console.error('Erro ao salvar localStorage', e);
+            }
+        }
+
+        function exportDatabaseJson() {
+            const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `baseconnect-backup-${getTodayKey()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup JSON exportado com sucesso!');
+        }
+
+        function resetBrowserData() {
+            localStorage.removeItem(STORAGE_KEY);
+            db = createDefaultDatabase();
+            renderAppState();
+            showToast('Dados do navegador resetados! Todas as contas iniciam zeradas.');
+        }
+
+        function getCurrentUser() {
+            if (!db.currentUserEmail) return null;
+            return db.users.find(u => u.email.toLowerCase() === db.currentUserEmail.toLowerCase()) || null;
+        }
+
+        // ==========================================
+        // INICIALIZAÇÃO E AUTENTICAÇÃO
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAppState();
+        });
+
+        function renderAppState() {
+            const user = getCurrentUser();
+            const authScreen = document.getElementById('auth-screen');
+            const appShell = document.getElementById('app-shell');
+
+            if (!user) {
+                authScreen.classList.remove('hidden');
+                appShell.classList.add('hidden');
+                appShell.classList.remove('flex');
+                return;
+            }
+
+            authScreen.classList.add('hidden');
+            appShell.classList.remove('hidden');
+            appShell.classList.add('flex');
+
+            const initials = user.name.split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase();
+            document.getElementById('header-avatar').textContent = initials;
+            document.getElementById('header-user-name').textContent = user.name;
+
+            if (user.role === 'athlete') {
+                syncAthleteBadges(user);
+                const metrics = computeAthleteMetrics(user);
+
+                document.getElementById('header-badge-type').textContent = 'Jovem Atleta';
+                document.getElementById('header-badge-type').className = 'text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+                const posText = user.primaryPosition ? user.primaryPosition : 'Posição pendente';
+                document.getElementById('header-user-role').textContent = `${posText} • ${getCategoryFromAge(user.age)}`;
+                
+                document.getElementById('view-athlete').classList.remove('hidden');
+                document.getElementById('view-scout').classList.add('hidden');
+
+                document.getElementById('active-challenge-title').textContent = db.activeChallenge.title;
+                document.getElementById('active-challenge-desc').textContent = db.activeChallenge.desc;
+                document.getElementById('chal-input-sport').value = user.sport || 'Futebol';
+                document.getElementById('chal-input-title').value = `${user.name} - ${db.activeChallenge.title}`;
+
+                updateEngagementUI(metrics);
+                renderTryouts();
+                renderAcademy();
+                renderForum();
+                renderAthleteProfile();
+            } else {
+                document.getElementById('header-badge-type').textContent = 'Clube / Olheiro';
+                document.getElementById('header-badge-type').className = 'text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/30';
+                document.getElementById('header-user-role').textContent = user.jobTitle || 'Captação Oficial';
+                document.getElementById('scout-club-location').textContent = `${user.name} • ${user.city || 'MG'}`;
+
+                document.getElementById('view-scout').classList.remove('hidden');
+                document.getElementById('view-athlete').classList.add('hidden');
+
+                renderScoutCandidates();
+                renderScoutRegistrations();
+            }
+
+            renderNotifications();
+        }
+
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('auth-form-login');
+            const regForm = document.getElementById('auth-form-register');
+            const tabLogin = document.getElementById('auth-tab-login');
+            const tabReg = document.getElementById('auth-tab-register');
+
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('register-error').classList.add('hidden');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                tabLogin.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-500 text-navy-950 shadow';
+                tabReg.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-400 hover:text-white';
+            } else {
+                regForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+                tabReg.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-500 text-navy-950 shadow';
+                tabLogin.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-400 hover:text-white';
+            }
+        }
+
+        function toggleRegisterRoleFields(role) {
+            const athFields = document.getElementById('reg-athlete-fields');
+            const scoutFields = document.getElementById('reg-scout-fields');
+            const nameLabel = document.getElementById('reg-name-label');
+
+            if (role === 'athlete') {
+                athFields.classList.remove('hidden');
+                scoutFields.classList.add('hidden');
+                nameLabel.textContent = 'Nome Completo do Atleta';
+            } else {
+                scoutFields.classList.remove('hidden');
+                athFields.classList.add('hidden');
+                nameLabel.textContent = 'Nome do Clube ou Olheiro';
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            const errEl = document.getElementById('login-error');
+
+            const found = db.users.find(u => u.email.toLowerCase() === email && u.password === password);
+            if (!found) {
+                errEl.textContent = 'E-mail ou senha incorretos. Verifique os dados ou use uma das contas de demonstração.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            db.currentUserEmail = found.email;
+            saveDatabase();
+            renderAppState();
+            showToast(`Bem-vindo(a) de volta, ${found.name}!`);
+        }
+
+        function quickDemoLogin(type) {
+            if (type === 'athlete') {
+                document.getElementById('login-email').value = 'lucas.atleta@email.com';
+                document.getElementById('login-password').value = '123';
+                db.currentUserEmail = 'lucas.atleta@email.com';
+            } else {
+                document.getElementById('login-email').value = 'olheiro@atleticohorizonte.com.br';
+                document.getElementById('login-password').value = '123';
+                db.currentUserEmail = 'olheiro@atleticohorizonte.com.br';
+            }
+            saveDatabase();
+            renderAppState();
+            const user = getCurrentUser();
+            showToast(`Sessão iniciada como ${user.name}!`);
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const role = document.querySelector('input[name="reg-role"]:checked').value;
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const password = document.getElementById('reg-password').value;
+            const errEl = document.getElementById('register-error');
+
+            if (db.users.some(u => u.email.toLowerCase() === email)) {
+                errEl.textContent = 'Este e-mail já está cadastrado. Faça login na aba ao lado.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            let newUser;
+
+            if (role === 'athlete') {
+                const age = document.getElementById('reg-age').value;
+                const sport = document.getElementById('reg-sport').value;
+
+                newUser = createZeroedAthleteAccount({
+                    email,
+                    password,
+                    name,
+                    age,
+                    sport,
+                    notifications: []
+                });
+            } else {
+                newUser = {
+                    email,
+                    password,
+                    role: 'scout',
+                    name,
+                    sportsManaged: document.getElementById('reg-club-sports').value.trim(),
+                    city: document.getElementById('reg-club-city').value.trim(),
+                    jobTitle: document.getElementById('reg-club-role').value.trim(),
+                    notifications: [
+                        { id: 'welcome-scout-' + Date.now(), title: 'Conta de Captação Ativa!', desc: 'Você já pode filtrar atletas, avaliar vídeos e publicar peneiras.', time: 'Agora', unread: true, icon: 'fa-shield-halved' }
+                    ]
+                };
+            }
+
+            db.users.push(newUser);
+            db.currentUserEmail = newUser.email;
+            saveDatabase();
+            renderAppState();
+            showToast(`Cadastro realizado com sucesso! Bem-vindo(a), ${newUser.name}!`);
+        }
+
+        function logoutUser() {
+            db.currentUserEmail = null;
+            saveDatabase();
+            document.getElementById('notif-dropdown').classList.add('hidden');
+            renderAppState();
+            showToast('Você saiu da sua conta com segurança.');
+        }
+
+        // ==========================================
+        // NAVEGAÇÃO DO ATLETA E ABAS DO CLUBE
+        // ==========================================
+        function switchMainSection(section) {
+            const secHub = document.getElementById('section-club-hub');
+            const secProf = document.getElementById('section-my-profile');
+            const navHub = document.getElementById('nav-club-hub');
+            const navProf = document.getElementById('nav-my-profile');
+
+            if (section === 'club-hub') {
+                secHub.classList.remove('hidden');
+                secProf.classList.add('hidden');
+                navHub.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-emerald-500 text-navy-950 shadow transition';
+                navProf.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 text-slate-300 hover:text-white bg-navy-950 border border-slate-800 transition';
+            } else {
+                secProf.classList.remove('hidden');
+                secHub.classList.add('hidden');
+                navProf.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-emerald-500 text-navy-950 shadow transition';
+                navHub.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 text-slate-300 hover:text-white bg-navy-950 border border-slate-800 transition';
+                document.getElementById('unread-eval-dot').classList.add('hidden');
+                renderAthleteProfile();
+            }
+        }
+
+        function switchHubTab(tabId) {
+            document.querySelectorAll('.hub-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.hub-tab-btn').forEach(btn => {
+                btn.className = 'hub-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap flex items-center gap-2';
+            });
+            document.getElementById(`tab-${tabId}`).className = 'hub-tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-emerald-400 text-emerald-400 whitespace-nowrap flex items-center gap-2';
+        }
+
+        function setHubSportFilter(sport) {
+            document.querySelectorAll('.hub-sport-pill').forEach(pill => {
+                if (pill.dataset.sport === sport) {
+                    pill.className = 'hub-sport-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-navy-950 transition';
+                } else {
+                    pill.className = 'hub-sport-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+                }
+            });
+            document.getElementById('filter-sport').value = sport;
+            renderTryouts();
+        }
+
+        // ==========================================
+        // ABA 1: MURAL DE PENEIRAS E SELETIVAS
+        // ==========================================
+        function renderTryouts() {
+            const user = getCurrentUser();
+            if (!user || user.role !== 'athlete') return;
+
+            const sport = document.getElementById('filter-sport').value;
+            const cat = document.getElementById('filter-category').value;
+            const pos = document.getElementById('filter-position').value;
+            const search = (document.getElementById('filter-tryout-search')?.value || '').trim().toLowerCase();
+            const onlyMine = Boolean(document.getElementById('filter-tryout-only-mine')?.checked);
+            const grid = document.getElementById('tryouts-grid');
+
+            const filtered = db.tryouts.filter(t => {
+                const isRegistered = (user.registeredTryoutIds || []).includes(t.id);
+                const matchesSearch = !search ||
+                    t.title.toLowerCase().includes(search) ||
+                    t.location.toLowerCase().includes(search) ||
+                    t.date.toLowerCase().includes(search);
+
+                return (sport === 'all' || t.sport === sport) &&
+                       (cat === 'all' || t.category === cat) &&
+                       (pos === 'all' || t.position === pos) &&
+                       (!onlyMine || isRegistered) &&
+                       matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full glass-card p-8 rounded-2xl text-center text-sm text-slate-400">Nenhuma seletiva encontrada com os filtros atuais.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(t => {
+                const isRegistered = (user.registeredTryoutIds || []).includes(t.id);
+                return `
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-emerald-500/40 transition">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg bg-navy-950 border border-slate-800 text-xs font-bold text-emerald-400">
+                                    ${t.sport} • ${t.category}
+                                </span>
+                                <span class="text-xs font-semibold text-slate-300">${t.spots} vagas</span>
+                            </div>
+                            <h3 class="font-display font-bold text-base text-white leading-snug">${t.title}</h3>
+                            <div class="space-y-1 text-xs text-slate-400">
+                                <p><i class="fa-solid fa-crosshairs text-emerald-400 w-4"></i> Posição: <strong class="text-slate-200">${t.position}</strong></p>
+                                <p><i class="fa-regular fa-calendar text-emerald-400 w-4"></i> Data: <strong class="text-slate-200">${t.date}</strong></p>
+                                <p><i class="fa-solid fa-location-dot text-emerald-400 w-4"></i> Local: <strong class="text-slate-200">${t.location}</strong></p>
+                            </div>
+                        </div>
+
+                        ${isRegistered ? `
+                            <button onclick="openQrModal('${t.id}')" class="w-full py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-qrcode"></i> Ver Passe Oficial (Confirmado)
+                            </button>
+                        ` : `
+                            <button onclick="registerTryout('${t.id}')" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-500/15">
+                                <i class="fa-solid fa-ticket"></i> Inscrever-se Agora
+                            </button>
+                        `}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function registerTryout(id) {
+            const user = getCurrentUser();
+            const tryout = db.tryouts.find(t => t.id === id);
+            if (!user || !tryout) return;
+
+            if (!user.registeredTryoutIds.includes(id)) {
+                user.registeredTryoutIds.push(id);
+                tryout.spots = Math.max(0, tryout.spots - 1);
+                user.timeline.registered = true;
+                user.engagementActionsCount = (user.engagementActionsCount || 0) + 1;
+                syncAthleteBadges(user);
+                updateEngagementUI(computeAthleteMetrics(user));
+                document.getElementById('unread-eval-dot').classList.remove('hidden');
+
+                pushNotificationForUser(
+                    user,
+                    'Inscrição Confirmada!',
+                    `Passe QR Code gerado para "${tryout.title}".`,
+                    'fa-qrcode'
+                );
+                saveDatabase();
+            }
+            renderTryouts();
+            openQrModal(id);
+        }
+
+        function openQrModal(id) {
+            const user = getCurrentUser();
+            const tryout = db.tryouts.find(t => t.id === id);
+            if (!user || !tryout) return;
+
+            const ageLabel = user.age ? `${user.age} anos` : 'Idade pendente';
+            const footLabel = user.foot || 'Dominância pendente';
+            const heightLabel = formatHeight(user.heightNum);
+            const protocol = `#BC-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            document.getElementById('qr-tryout-title').textContent = tryout.title;
+            document.getElementById('qr-athlete-name').innerHTML = `<span class="text-slate-500">Atleta:</span> <strong>${user.name} (${ageLabel})</strong>`;
+            document.getElementById('qr-athlete-specs').innerHTML = `<span class="text-slate-500">Perfil:</span> <strong>${footLabel} • ${heightLabel}</strong>`;
+            document.getElementById('qr-tryout-date').innerHTML = `<span class="text-slate-500">Data:</span> <strong>${tryout.date}</strong>`;
+            document.getElementById('qr-protocol-code').textContent = `PROT: ${protocol}`;
+
+            lastQrSummary = [
+                'BASECONNECT - PASSE OFICIAL DE PENEIRA',
+                'Clube: Atlético Horizonte FC & Vôlei',
+                `Seletiva: ${tryout.title}`,
+                `Atleta: ${user.name} (${ageLabel})`,
+                `Perfil: ${footLabel} • ${heightLabel}`,
+                `Data/Hora: ${tryout.date}`,
+                `Local: ${tryout.location}`,
+                `Protocolo: ${protocol}`
+            ].join('\n');
+
+            document.getElementById('modal-qrcode').classList.remove('hidden');
+        }
+
+        function copyQrProtocol() {
+            const rawText = document.getElementById('qr-protocol-code').textContent.replace('PROT:', '').trim();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(rawText).then(() => {
+                    showToast(`Protocolo ${rawText} copiado!`);
+                }).catch(() => {
+                    showToast(`Protocolo: ${rawText}`);
+                });
+            } else {
+                showToast(`Protocolo: ${rawText}`);
+            }
+        }
+
+        function downloadQrPassTxt() {
+            if (!lastQrSummary) return;
+            const blob = new Blob([lastQrSummary], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'passe-peneira-baseconnect.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Comprovante do passe baixado!');
+        }
+
+        // ==========================================
+        // ABA 2: DESAFIOS DA SEMANA (ENVIO REMOTO)
+        // ==========================================
+        function submitChallengeForm(e) {
+            e.preventDefault();
+            const user = getCurrentUser();
+            if (!user || user.role !== 'athlete') return;
+
+            const title = document.getElementById('chal-input-title').value.trim();
+            const skill = document.getElementById('chal-input-skill').value;
+
+            user.timeline.videoSent = true;
+            user.videoTitle = title;
+            user.engagementActionsCount = (user.engagementActionsCount || 0) + 1;
+            syncAthleteBadges(user);
+            updateEngagementUI(computeAthleteMetrics(user));
+
+            user.highlights.unshift({
+                id: 'hl-chal-' + Date.now(),
+                title: `[Desafio] ${title}`,
+                tag: skill,
+                duration: '0:34',
+                views: 1
+            });
+
+            document.getElementById('chal-submit-status').innerHTML = `Status atual: <strong class="text-emerald-400">Vídeo salvo na fila dos olheiros!</strong>`;
+            const btn = document.getElementById('btn-submit-challenge');
+            btn.innerHTML = `<i class="fa-solid fa-check"></i> Vídeo Enviado com Sucesso`;
+            btn.className = 'px-5 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-xs sm:text-sm flex items-center gap-2';
+
+            document.getElementById('unread-eval-dot').classList.remove('hidden');
+            pushNotificationForUser(
+                user,
+                'Vídeo Recebido pela Comissão!',
+                `Seu vídeo "${title}" já aparece no painel dos olheiros.`,
+                'fa-video'
+            );
+
+            db.users.filter(u => u.role === 'scout').forEach(scout => {
+                pushNotificationForUser(
+                    scout,
+                    `Novo Vídeo: ${user.name}`,
+                    `${user.name} (${getCategoryFromAge(user.age)}) enviou "${title}".`,
+                    'fa-film'
+                );
+            });
+
+            saveDatabase();
+            showToast('Vídeo enviado! Frequência no site atualizada (+10%).');
+        }
+
+        // ==========================================
+        // ABA 3: TRILHA DE EVOLUÇÃO (ACADEMIA)
+        // ==========================================
+        function renderAcademy() {
+            const user = getCurrentUser();
+            if (!user || user.role !== 'athlete') return;
+
+            const grid = document.getElementById('academy-grid');
+            const done = (user.completedModules || []).length;
+            const total = db.academyModules.length;
+            const pct = Math.round((done / total) * 100);
+
+            document.getElementById('academy-progress-text').textContent = `${pct}% (${done}/${total})`;
+            document.getElementById('academy-progress-bar').style.width = `${pct}%`;
+
+            grid.innerHTML = db.academyModules.map(m => {
+                const isDone = (user.completedModules || []).includes(m.id);
+                return `
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 ${isDone ? 'border-emerald-500/40' : ''}">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">${m.area}</span>
+                                <span class="text-xs text-slate-400">${m.duration}</span>
+                            </div>
+                            <h4 class="font-bold text-sm sm:text-base text-white">${m.title}</h4>
+                            <p class="text-xs text-slate-400">${m.author}</p>
+                        </div>
+                        ${isDone ? `
+                            <div class="w-full py-2.5 rounded-xl bg-emerald-500/15 text-emerald-400 font-bold text-xs flex items-center justify-center gap-2 border border-emerald-500/30">
+                                <i class="fa-solid fa-circle-check"></i> Módulo Concluído
+                            </div>
+                        ` : `
+                            <button onclick="completeAcademyModule('${m.id}')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-navy-950 text-white font-bold text-xs transition">
+                                Concluir Módulo (+10% Frequência)
+                            </button>
+                        `}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function completeAcademyModule(id) {
+            const user = getCurrentUser();
+            const mod = db.academyModules.find(m => m.id === id);
+            if (!user || !mod || user.completedModules.includes(id)) return;
+
+            user.completedModules.push(id);
+            syncAthleteBadges(user);
+            updateEngagementUI(computeAthleteMetrics(user));
+            saveDatabase();
+            renderAcademy();
+            showToast(`Aula "${mod.title}" concluída! +10% de Frequência no Site.`);
+        }
+
+        // ==========================================
+        // ABA 4: COMUNIDADE & FÓRUM INTERATIVO
+        // ==========================================
+        function renderForum() {
+            const list = document.getElementById('forum-list');
+            list.innerHTML = db.forumPosts.map(p => `
+                <div class="glass-card p-5 rounded-2xl space-y-3">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold text-slate-300">${p.author}</span>
+                            <p class="text-sm text-white mt-1">${p.question}</p>
+                        </div>
+                        <button onclick="toggleLikePost('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition bg-navy-950 text-slate-300 hover:text-emerald-400 border border-slate-800">
+                            <i class="fa-solid fa-thumbs-up text-emerald-400"></i> ${p.likes}
+                        </button>
+                    </div>
+                    <div class="ml-3 sm:ml-8 bg-navy-950 border-l-2 border-emerald-400 p-3.5 rounded-r-xl space-y-1">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-400">
+                            <i class="fa-solid fa-circle-check"></i> ${p.responder} <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-[10px]">Atleta da Base</span>
+                        </span>
+                        <p class="text-xs text-slate-300 leading-relaxed">${p.answer}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function postForumQuestion() {
+            const user = getCurrentUser();
+            const input = document.getElementById('forum-input');
+            const text = input.value.trim();
+            if (!user || !text) return;
+
+            const ageLabel = user.age ? user.age : 'Base';
+            db.forumPosts.unshift({
+                id: 'f-' + Date.now(),
+                author: `${user.name} (${ageLabel})`,
+                question: text,
+                responder: 'Matheus Rocha • Volante Sub-17',
+                answer: `Boa pergunta, ${user.name.split(' ')[0]}! Aqui no Atlético Horizonte valorizamos muito quem chega preparado fisicamente e com foco total nos fundamentos pedidos.`,
+                likes: 1,
+                likedBy: [user.email]
+            });
+            input.value = '';
+            if (user.role === 'athlete') {
+                user.engagementActionsCount = (user.engagementActionsCount || 0) + 1;
+                syncAthleteBadges(user);
+                updateEngagementUI(computeAthleteMetrics(user));
+            }
+            saveDatabase();
+            renderForum();
+            showToast('Pergunta publicada! +10% de Frequência no Site.');
+        }
+
+        function toggleLikePost(id) {
+            const post = db.forumPosts.find(p => p.id === id);
+            if (!post) return;
+            post.likes += 1;
+            saveDatabase();
+            renderForum();
+        }
+
+        // ==========================================
+        // CURRÍCULO VIVO, FREQUÊNCIA & PELADAS
+        // ==========================================
+        function registerDailyCheckin() {
+            const user = getCurrentUser();
+            if (!user || user.role !== 'athlete') return;
+
+            const today = getTodayKey();
+            user.checkinDates = user.checkinDates || [];
+            if (user.checkinDates.includes(today)) {
+                showToast('Você já registrou sua presença hoje! Volte amanhã para novo check-in.');
+                return;
+            }
+
+            user.checkinDates.push(today);
+            syncAthleteBadges(user);
+            const metrics = computeAthleteMetrics(user);
+            updateEngagementUI(metrics);
+            saveDatabase();
+            renderAthleteProfile();
+            showToast(`Presença registrada hoje! Frequência no site: ${metrics.siteFreq}%.`);
+        }
+
+        function addPeladaRecord(e) {
+            e.preventDefault();
+            const user = getCurrentUser();
+            if (!user || user.role !== 'athlete') return;
+
+            const place = document.getElementById('pelada-place').value.trim();
+            const date = document.getElementById('pelada-date').value;
+            const type = document.getElementById('pelada-type').value;
+            const duration = parseInt(document.getElementById('pelada-duration').value, 10) || 60;
+            const notes = document.getElementById('pelada-notes').value.trim();
+
+            user.peladas = user.peladas || [];
+            user.peladas.unshift({
+                id: 'pel-' + Date.now(),
+                place,
+                date,
+                type,
+                duration,
+                notes
+            });
+
+            const entryText = `${type} em ${place} (${date}, ${duration}min): ${notes}`;
+            user.history = user.history ? `${user.history} • ${entryText}` : entryText;
+
+            syncAthleteBadges(user);
+            const metrics = computeAthleteMetrics(user);
+            updateEngagementUI(metrics);
+            saveDatabase();
+
+            e.target.reset();
+            document.getElementById('pelada-duration').value = '60';
+            renderAthleteProfile();
+            showToast(`Pelada registrada! Vivência em Peladas: ${metrics.peladaLiving}% • Engajamento: ${metrics.overall}%.`);
+        }
+
+        function deletePeladaRecord(peladaId) {
+            const user = getCurrentUser();
+            if (!user || user.role !== 'athlete') return;
+
+            user.peladas = (user.peladas || []).filter(p => p.id !== peladaId);
+            syncAthleteBadges(user);
+            updateEngagementUI(computeAthleteMetrics(user));
+            saveDatabase();
+            renderAthleteProfile();
+            showToast('Registro de pelada removido.');
+        }
+
+        function renderAthleteProfile() {
+            const user = getCurrentUser();
+            if (!user || user.role !== 'athlete') return;
+
+            syncAthleteBadges(user);
+            const metrics = computeAthleteMetrics(user);
+
+            const initials = user.name.split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase();
+            document.getElementById('profile-avatar-box').textContent = initials;
+            document.getElementById('profile-name-title').textContent = user.name;
+            const posLabel = user.primaryPosition ? `${user.primaryPosition} (${getCategoryFromAge(user.age)})` : 'Cadastro pendente de preenchimento';
+            document.getElementById('profile-pos-subtitle').textContent = posLabel;
+            document.getElementById('profile-sport-subtitle').innerHTML = `<i class="fa-solid fa-trophy mr-1"></i> Modalidade: ${user.sport || 'Não informada'}`;
+
+            document.getElementById('profile-engagement-pct').textContent = `${metrics.overall}%`;
+            document.getElementById('profile-engagement-bar').style.width = `${metrics.overall}%`;
+            document.getElementById('profile-activity-level').textContent = metrics.levelLabel;
+
+            document.getElementById('profile-site-freq-pct').textContent = `${metrics.siteFreq}%`;
+            document.getElementById('profile-site-freq-summary').textContent = `${metrics.checkinsCount} check-ins • ${metrics.modulesCount} módulos • ${metrics.actionsCount} ações`;
+
+            const checkedToday = (user.checkinDates || []).includes(getTodayKey());
+            const btnCheckin = document.getElementById('btn-checkin-today');
+            if (checkedToday) {
+                btnCheckin.innerHTML = `<i class="fa-solid fa-circle-check"></i> Presença Registrada Hoje`;
+                btnCheckin.className = 'w-full py-2.5 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold text-xs flex items-center justify-center gap-2 transition';
+            } else {
+                btnCheckin.innerHTML = `<i class="fa-solid fa-calendar-day"></i> Registrar Presença Hoje (+15% Frequência)`;
+                btnCheckin.className = 'w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-navy-950 font-extrabold text-xs flex items-center justify-center gap-2 transition';
+            }
+
+            document.getElementById('profile-pelada-pct').textContent = `${metrics.peladaLiving}%`;
+            document.getElementById('profile-pelada-summary').textContent = `${metrics.peladasCount} peladas/jogos registrados (+15% vivência/jogo)`;
+            document.getElementById('peladas-count-badge').textContent = `${metrics.peladasCount} ${metrics.peladasCount === 1 ? 'pelada registrada' : 'peladas registradas'}`;
+
+            const missing = [];
+            if (!user.primaryPosition) missing.push('Posição principal');
+            if (!user.secondaryPosition) missing.push('Posição secundária');
+            if (!user.heightNum) missing.push('Altura');
+            if (!user.weight) missing.push('Peso');
+            if (!user.foot) missing.push('Pé/Mão dominante');
+            if (!user.history) missing.push('Histórico');
+
+            const totalFields = 6;
+            const filledCount = totalFields - missing.length;
+            const compPct = Math.round((filledCount / totalFields) * 100);
+            document.getElementById('profile-completeness-pct').textContent = `${compPct}% (${filledCount}/${totalFields})`;
+            document.getElementById('profile-missing-fields').textContent = missing.length > 0
+                ? `Pendente: ${missing.join(', ')}.`
+                : 'Cadastro técnico 100% preenchido!';
+
+            document.getElementById('spec-age').textContent = user.age ? `${user.age} anos` : 'Não informada';
+            document.getElementById('spec-body').textContent = (user.heightNum || user.weight)
+                ? `${formatHeight(user.heightNum)} • ${user.weight ? user.weight + 'kg' : '--'}`
+                : 'Não informado';
+            document.getElementById('spec-foot').textContent = user.foot || 'Não informado';
+            document.getElementById('spec-sec-pos').textContent = user.secondaryPosition || 'Não informada';
+            document.getElementById('spec-history').textContent = user.history || 'Nenhum histórico preenchido ainda.';
+
+            const unlockedCount = user.badges.filter(b => b.unlocked).length;
+            document.getElementById('xp-display-profile').textContent = `${unlockedCount}/${user.badges.length} selos desbloqueados`;
+
+            document.getElementById('input-primary-pos').value = user.primaryPosition || '';
+            document.getElementById('input-sec-pos').value = user.secondaryPosition || '';
+            document.getElementById('input-height').value = user.heightNum || '';
+            document.getElementById('input-weight').value = user.weight || '';
+            document.getElementById('input-foot').value = user.foot || '';
+            document.getElementById('input-history').value = user.history || '';
+
+            const tl = user.timeline;
+            const steps = [
+                { label: '1. Inscrição na Seletiva', done: tl.registered, icon: 'fa-ticket' },
+                { label: '2. Vídeo Enviado', done: tl.videoSent, icon: 'fa-video' },
+                { label: '3. Visualizado pelo Olheiro', done: tl.scoutViewed, icon: 'fa-eye' },
+                { label: '4. Aprovado 2ª Fase', done: tl.approvedPhase2, icon: 'fa-trophy' }
+            ];
+
+            document.getElementById('evaluation-timeline-steps').innerHTML = steps.map(s => `
+                <div class="p-3.5 rounded-2xl border ${s.done ? 'bg-emerald-500/15 border-emerald-500/40 text-white' : 'bg-navy-950 border-slate-800 text-slate-500'} flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between">
+                        <i class="fa-solid ${s.icon} ${s.done ? 'text-emerald-400' : 'text-slate-600'}"></i>
+                        <span class="text-[10px] font-extrabold uppercase ${s.done ? 'text-emerald-400' : 'text-slate-600'}">${s.done ? 'Concluído' : 'Pendente'}</span>
+                    </div>
+                    <p class="text-xs font-bold leading-snug">${s.label}</p>
+                </div>
+            `).join('');
+
+            const overallBadge = document.getElementById('timeline-overall-badge');
+            if (tl.approvedPhase2) {
+                overallBadge.textContent = 'CONVOCADO 2ª FASE';
+                overallBadge.className = 'px-3 py-1 rounded-full bg-emerald-500 text-navy-950 text-xs font-extrabold';
+            } else if (tl.scoutViewed) {
+                overallBadge.textContent = 'Em Avaliação Técnica';
+                overallBadge.className = 'px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 text-xs font-bold';
+            } else {
+                overallBadge.textContent = 'Sem Avaliação Ainda';
+                overallBadge.className = 'px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-bold';
+            }
+
+            if (user.scoutFeedback) {
+                document.getElementById('scout-feedback-box').classList.remove('hidden');
+                document.getElementById('scout-feedback-text').textContent = user.scoutFeedback;
+            } else {
+                document.getElementById('scout-feedback-box').classList.add('hidden');
+            }
+
+            document.getElementById('athlete-badges-grid').innerHTML = user.badges.map(b => `
+                <div class="p-3.5 rounded-2xl border ${b.unlocked ? 'bg-navy-950 border-emerald-500/35' : 'bg-navy-950/50 border-slate-800 opacity-60'} flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl ${b.unlocked ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-800 text-slate-500'} flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid ${b.unlocked ? b.icon : 'fa-lock'}"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold ${b.unlocked ? 'text-white' : 'text-slate-400'}">${b.name}</p>
+                        <p class="text-[11px] text-slate-500">${b.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            const peladas = user.peladas || [];
+            if (peladas.length === 0) {
+                document.getElementById('peladas-list').innerHTML = `<div class="bg-navy-950 p-4 rounded-2xl border border-slate-800 text-xs text-slate-400 text-center">Nenhuma pelada registrada ainda. Use o formulário acima para registrar sua primeira pelada ou jogo!</div>`;
+            } else {
+                document.getElementById('peladas-list').innerHTML = peladas.map(p => `
+                    <div class="bg-navy-950 p-4 rounded-2xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-orange-500/15 text-orange-400 text-[11px] font-bold">${p.type}</span>
+                                <h4 class="text-sm font-bold text-white">${p.place}</h4>
+                                <span class="text-xs text-slate-400">• ${p.date} (${p.duration} min)</span>
+                            </div>
+                            <p class="text-xs text-slate-300 mt-1">${p.notes}</p>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <span class="text-xs font-bold text-emerald-400">+15% Vivência</span>
+                            <button onclick="deletePeladaRecord('${p.id}')" title="Remover registro" class="text-slate-500 hover:text-rose-400 text-xs transition">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            if (!user.highlights || user.highlights.length === 0) {
+                document.getElementById('highlights-grid').innerHTML = `<div class="col-span-full bg-navy-950 p-6 rounded-2xl border border-slate-800 text-center text-xs text-slate-400">Nenhum lance adicionado ainda. Clique em "Adicionar Novo Lance" ou envie o Desafio da Semana!</div>`;
+            } else {
+                document.getElementById('highlights-grid').innerHTML = user.highlights.map(h => `
+                    <div class="bg-navy-950 rounded-2xl border border-slate-800 overflow-hidden group">
+                        <div class="h-32 bg-gradient-to-br from-navy-850 to-navy-950 relative flex items-center justify-center">
+                            <button onclick="showToast('Reproduzindo lance: ${h.title}')" class="w-11 h-11 rounded-full bg-emerald-500 text-navy-950 flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </button>
+                            <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">${h.tag}</span>
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-[10px] font-mono text-white">${h.duration}</span>
+                            <button onclick="deleteHighlight('${h.id}')" title="Remover lance" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/60 hover:bg-rose-500 text-slate-300 hover:text-white text-[10px] flex items-center justify-center transition">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                        <div class="p-3.5">
+                            <h4 class="font-bold text-xs sm:text-sm text-white line-clamp-1">${h.title}</h4>
+                            <p class="text-[11px] text-slate-400 mt-1"><i class="fa-solid fa-eye text-emerald-400 mr-1"></i> ${h.views} visualizações</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleEditProfile() {
+            const viewEl = document.getElementById('profile-specs-view');
+            const editEl = document.getElementById('profile-specs-edit');
+            const isEditing = !editEl.classList.contains('hidden');
+            editEl.classList.toggle('hidden', isEditing);
+            viewEl.classList.toggle('hidden', !isEditing);
+        }
+
+        function saveProfileSpecs(e) {
+            e.preventDefault();
+            const user = getCurrentUser();
+            if (!user) return;
+
+            user.primaryPosition = document.getElementById('input-primary-pos').value.trim();
+            user.secondaryPosition = document.getElementById('input-sec-pos').value.trim();
+            const hVal = parseFloat(document.getElementById('input-height').value);
+            user.heightNum = !isNaN(hVal) && hVal > 0 ? hVal : null;
+            const wVal = parseInt(document.getElementById('input-weight').value, 10);
+            user.weight = !isNaN(wVal) && wVal > 0 ? wVal : null;
+            user.foot = document.getElementById('input-foot').value;
+            user.history = document.getElementById('input-history').value.trim();
+
+            user.engagementActionsCount = (user.engagementActionsCount || 0) + 1;
+            syncAthleteBadges(user);
+            updateEngagementUI(computeAthleteMetrics(user));
+            saveDatabase();
+            toggleEditProfile();
+            renderAppState();
+            showToast('Ficha técnica salva! Frequência no site atualizada (+10%).');
+        }
+
+        function openAddHighlightModal() {
+            document.getElementById('modal-highlight').classList.remove('hidden');
+        }
+
+        function addNewHighlight(e) {
+            e.preventDefault();
+            const user = getCurrentUser();
+            if (!user) return;
+
+            user.highlights.unshift({
+                id: 'hl-' + Date.now(),
+                title: document.getElementById('hl-title').value,
+                tag: document.getElementById('hl-tag').value,
+                duration: document.getElementById('hl-duration').value,
+                views: 1
+            });
+            user.engagementActionsCount = (user.engagementActionsCount || 0) + 1;
+            syncAthleteBadges(user);
+            updateEngagementUI(computeAthleteMetrics(user));
+            saveDatabase();
+            closeModal('modal-highlight');
+            renderAthleteProfile();
+            showToast('Novo lance adicionado na vitrine! Frequência atualizada (+10%).');
+        }
+
+        function deleteHighlight(highlightId) {
+            const user = getCurrentUser();
+            if (!user || user.role !== 'athlete') return;
+            user.highlights = (user.highlights || []).filter(h => h.id !== highlightId);
+            saveDatabase();
+            renderAthleteProfile();
+            showToast('Lance removido da vitrine.');
+        }
+
+        // ==========================================
+        // PAINEL DO CLUBE / OLHEIRO
+        // ==========================================
+        function switchScoutTab(tab) {
+            const tabs = ['talents', 'publish', 'registrations'];
+            tabs.forEach(t => {
+                document.getElementById(`scout-section-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`scout-tab-${t}`);
+                if (t === tab) {
+                    btn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-navy-950 whitespace-nowrap flex items-center gap-2 transition';
+                } else {
+                    btn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white whitespace-nowrap flex items-center gap-2 transition';
+                }
+            });
+            if (tab === 'registrations') renderScoutRegistrations();
+        }
+
+        function renderScoutCandidates() {
+            const athletes = db.users.filter(u => u.role === 'athlete');
+
+            const sport = document.getElementById('scout-filter-sport').value;
+            const cat = document.getElementById('scout-filter-cat').value;
+            const minH = parseFloat(document.getElementById('scout-filter-height').value);
+            const foot = document.getElementById('scout-filter-foot').value;
+            const badge = document.getElementById('scout-filter-badge').value;
+            const search = (document.getElementById('scout-filter-search')?.value || '').trim().toLowerCase();
+
+            const filtered = athletes.filter(a => {
+                const aCat = getCategoryFromAge(a.age);
+                const matchesSearch = !search ||
+                    a.name.toLowerCase().includes(search) ||
+                    (a.primaryPosition || '').toLowerCase().includes(search) ||
+                    (a.sport || '').toLowerCase().includes(search);
+
+                return (sport === 'all' || a.sport === sport) &&
+                       (cat === 'all' || aCat === cat) &&
+                       ((a.heightNum || 0) >= minH) &&
+                       (foot === 'all' || a.foot === foot) &&
+                       (badge === 'all' || a.badgeTag === badge) &&
+                       matchesSearch;
+            });
+
+            document.getElementById('scout-stat-total').textContent = filtered.length;
+            document.getElementById('scout-stat-featured').textContent = athletes.filter(a => a.featured).length;
+            document.getElementById('scout-stat-approved').textContent = athletes.filter(a => a.timeline.approvedPhase2).length;
+
+            const grid = document.getElementById('scout-candidates-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full glass-card p-8 rounded-2xl text-center text-sm text-slate-400">Nenhum atleta corresponde aos filtros selecionados.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(c => {
+                syncAthleteBadges(c);
+                const metrics = computeAthleteMetrics(c);
+                const initials = c.name.split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase();
+                const aCat = getCategoryFromAge(c.age);
+                const ageStr = c.age ? `${c.age} anos` : 'Idade pendente';
+                const posStr = c.primaryPosition || 'Posição pendente';
+                const footStr = c.foot || 'Não informado';
+                const hasSpecs = Boolean(c.primaryPosition || c.heightNum || c.foot || c.history);
+                const safeId = btoa(unescape(encodeURIComponent(c.email))).replace(/=/g, '');
+
+                return `
+                    <div class="glass-card rounded-3xl p-5 space-y-4 border ${c.timeline.videoSent ? 'border-emerald-500/40' : 'border-slate-800'}">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-navy-950 border border-slate-700 flex items-center justify-center font-display font-extrabold text-lg text-emerald-400">
+                                    ${initials}
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h3 class="font-display font-bold text-base text-white">${c.name} (${ageStr})</h3>
+                                        ${c.timeline.videoSent ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-extrabold">Vídeo Enviado</span>' : ''}
+                                    </div>
+                                    <p class="text-xs text-slate-400">${c.sport} • <strong class="text-slate-200">${posStr}</strong> (${aCat})</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-navy-950 border border-slate-800 text-xs font-bold text-emerald-400">${metrics.overall}% Engajamento</span>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs bg-navy-950 p-3 rounded-2xl border border-slate-800">
+                            <div>
+                                <span class="text-slate-500 block text-[10px]">Altura</span>
+                                <strong class="text-white">${formatHeight(c.heightNum)}</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block text-[10px]">Dominância</span>
+                                <strong class="text-emerald-400">${footStr}</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block text-[10px]">Peladas</span>
+                                <strong class="text-orange-400">${metrics.peladasCount} (${metrics.peladaLiving}%)</strong>
+                            </div>
+                        </div>
+
+                        <div class="bg-navy-950/70 px-3.5 py-2.5 rounded-xl border border-slate-800/80 flex items-center justify-between text-xs gap-2">
+                            <span class="text-slate-300 truncate">
+                                <i class="fa-solid fa-clipboard-user text-emerald-400 mr-1.5"></i>
+                                Cadastro: <strong class="${hasSpecs ? 'text-white' : 'text-amber-400'}">${hasSpecs ? 'Preenchido' : 'Zerado / Pendente'}</strong>
+                                • Frequência Site: <strong class="text-sky-400">${metrics.siteFreq}%</strong>
+                            </span>
+                            <span class="text-[11px] font-bold ${c.timeline.scoutViewed ? 'text-emerald-400' : 'text-slate-500'} shrink-0">
+                                ${c.timeline.scoutViewed ? '✓ Visualizado' : 'Não visto'}
+                            </span>
+                        </div>
+
+                        <!-- Parecer Técnico Rápido do Olheiro -->
+                        <div class="flex gap-2">
+                            <input id="scout-note-${safeId}" type="text" value="${(c.scoutFeedback || '').replace(/"/g, '&quot;')}" placeholder="Escrever parecer técnico para o atleta..." class="flex-1 bg-navy-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none">
+                            <button onclick="scoutSaveNote('${c.email}', '${safeId}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-navy-950 text-slate-200 text-xs font-bold transition whitespace-nowrap">
+                                Salvar Parecer
+                            </button>
+                        </div>
+
+                        <!-- Ações Persistentes do Olheiro -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                            <button onclick="scoutMarkViewed('${c.email}')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5 transition ${c.timeline.scoutViewed ? 'bg-slate-800 text-emerald-400 border border-emerald-500/30' : 'bg-slate-800 hover:bg-slate-700 text-white'}">
+                                <i class="fa-solid fa-eye"></i> ${c.timeline.scoutViewed ? 'Visualizado' : 'Marcar Visualizado'}
+                            </button>
+                            <button onclick="scoutGrantBadge('${c.email}')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5 transition ${c.featured ? 'bg-orange-400 text-navy-950' : 'bg-orange-500/15 hover:bg-orange-400/25 text-orange-300 border border-orange-500/30'}">
+                                <i class="fa-solid fa-star"></i> ${c.featured ? 'Destaque Concedido' : 'Selo Destaque'}
+                            </button>
+                            <button onclick="scoutApprovePhase2('${c.email}')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5 transition ${c.timeline.approvedPhase2 ? 'bg-emerald-500 text-navy-950' : 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40'}">
+                                <i class="fa-solid fa-check-double"></i> ${c.timeline.approvedPhase2 ? 'Aprovado 2ª Fase!' : 'Aprovar 2ª Fase'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function resetScoutFilters() {
+            document.getElementById('scout-filter-sport').value = 'all';
+            document.getElementById('scout-filter-cat').value = 'all';
+            document.getElementById('scout-filter-height').value = '0';
+            document.getElementById('scout-filter-foot').value = 'all';
+            document.getElementById('scout-filter-badge').value = 'all';
+            if (document.getElementById('scout-filter-search')) {
+                document.getElementById('scout-filter-search').value = '';
+            }
+            renderScoutCandidates();
+        }
+
+        function scoutSaveNote(email, safeId) {
+            const athlete = db.users.find(u => u.email === email);
+            const input = document.getElementById(`scout-note-${safeId}`);
+            if (!athlete || !input) return;
+
+            const note = input.value.trim();
+            if (!note) {
+                showToast('Digite um parecer antes de salvar.');
+                return;
+            }
+
+            athlete.scoutFeedback = note;
+            athlete.timeline.scoutViewed = true;
+            pushNotificationForUser(
+                athlete,
+                'Novo Parecer Técnico do Olheiro!',
+                'A comissão técnica registrou uma observação no seu Currículo Vivo.',
+                'fa-clipboard-check'
+            );
+            saveDatabase();
+            renderScoutCandidates();
+            showToast(`Parecer salvo para ${athlete.name}!`);
+        }
+
+        function scoutMarkViewed(email) {
+            const athlete = db.users.find(u => u.email === email);
+            if (!athlete) return;
+
+            athlete.timeline.scoutViewed = true;
+            if (athlete.highlights) {
+                athlete.highlights.forEach(h => h.views += 1);
+            }
+
+            pushNotificationForUser(
+                athlete,
+                'Olheiro Visualizou Seu Perfil!',
+                'A comissão técnica analisou seus vídeos e sua ficha técnica.',
+                'fa-eye'
+            );
+
+            saveDatabase();
+            renderScoutCandidates();
+            showToast(`Perfil de ${athlete.name} marcado como visualizado!`);
+        }
+
+        function scoutGrantBadge(email) {
+            const athlete = db.users.find(u => u.email === email);
+            if (!athlete) return;
+
+            athlete.timeline.scoutViewed = true;
+            athlete.featured = true;
+            syncAthleteBadges(athlete);
+
+            pushNotificationForUser(
+                athlete,
+                '🏆 Selo Destaque Técnico da Semana!',
+                'Você desbloqueou o selo máximo concedido pelo Olheiro do Clube!',
+                'fa-star'
+            );
+
+            saveDatabase();
+            renderScoutCandidates();
+            showToast(`Selo "Destaque Técnico da Semana" concedido a ${athlete.name}!`);
+        }
+
+        function scoutApprovePhase2(email) {
+            const athlete = db.users.find(u => u.email === email);
+            if (!athlete) return;
+
+            athlete.timeline.scoutViewed = true;
+            athlete.timeline.approvedPhase2 = true;
+            if (!athlete.scoutFeedback) {
+                athlete.scoutFeedback = `Desempenho avaliado pela comissão técnica (${athlete.foot || 'dominância a definir'}, ${formatHeight(athlete.heightNum)}). Convocado para a 2ª Fase presencial no CT Horizonte!`;
+            }
+
+            pushNotificationForUser(
+                athlete,
+                '🎉 APROVADO PARA A 2ª FASE PRESENCIAL!',
+                'O clube enviou feedback técnico e convocou você para o CT!',
+                'fa-trophy'
+            );
+
+            saveDatabase();
+            renderScoutCandidates();
+            showToast(`${athlete.name} aprovado para a 2ª Fase com feedback técnico enviado!`);
+        }
+
+        function publishNewTryout(e) {
+            e.preventDefault();
+            const newT = {
+                id: 't-' + Date.now(),
+                title: document.getElementById('new-tryout-title').value.trim(),
+                sport: document.getElementById('new-tryout-sport').value,
+                category: document.getElementById('new-tryout-cat').value,
+                position: document.getElementById('new-tryout-pos').value,
+                date: document.getElementById('new-tryout-date').value.trim(),
+                location: document.getElementById('new-tryout-loc').value.trim(),
+                spots: parseInt(document.getElementById('new-tryout-spots').value, 10) || 20
+            };
+
+            db.tryouts.unshift(newT);
+            db.users.filter(u => u.role === 'athlete').forEach(ath => {
+                pushNotificationForUser(
+                    ath,
+                    'Nova Peneira Oficial Publicada!',
+                    `${newT.title} (${newT.date}) já está aberta para inscrições.`,
+                    'fa-calendar-check'
+                );
+            });
+
+            saveDatabase();
+            e.target.reset();
+            showToast('Nova peneira publicada no Mural Oficial!');
+        }
+
+        function publishNewChallenge(e) {
+            e.preventDefault();
+            db.activeChallenge.title = document.getElementById('new-chal-title').value.trim();
+            db.activeChallenge.desc = document.getElementById('new-chal-desc').value.trim();
+            saveDatabase();
+            showToast('Desafio da Semana atualizado para todos os jovens atletas!');
+        }
+
+        function renderScoutRegistrations() {
+            const list = document.getElementById('scout-registrations-list');
+            const athletes = db.users.filter(u => u.role === 'athlete' && u.registeredTryoutIds && u.registeredTryoutIds.length > 0);
+
+            if (athletes.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-400 py-4">Nenhum atleta inscrito nas seletivas ainda.</p>`;
+                return;
+            }
+
+            list.innerHTML = athletes.map(a => {
+                const tryoutNames = a.registeredTryoutIds.map(tid => {
+                    const t = db.tryouts.find(item => item.id === tid);
+                    return t ? t.title : tid;
+                }).join(' • ');
+                const ageText = a.age ? `${a.age} anos` : 'Idade pendente';
+
+                return `
+                    <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <p class="text-sm font-bold text-white">${a.name} (${ageText}) • <span class="text-emerald-400">${a.sport}</span></p>
+                            <p class="text-xs text-slate-400 mt-0.5"><i class="fa-solid fa-qrcode text-emerald-400 mr-1"></i> ${tryoutNames}</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold self-start sm:self-center">
+                            QR Code Ativo
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // AUXILIARES (ENGAJAMENTO, NOTIFICAÇÕES, MODAIS)
+        // ==========================================
+        function updateEngagementUI(metrics) {
+            document.getElementById('mini-engagement-pct').textContent = `${metrics.overall}%`;
+            document.getElementById('mini-engagement-status').textContent = `${metrics.overall}% • ${metrics.levelLabel}`;
+        }
+
+        function pushNotificationForUser(user, title, desc, icon) {
+            if (!user.notifications) user.notifications = [];
+            user.notifications.unshift({
+                id: 'n-' + Date.now() + Math.random(),
+                title,
+                desc,
+                time: 'Agora',
+                unread: true,
+                icon
+            });
+        }
+
+        function renderNotifications() {
+            const user = getCurrentUser();
+            if (!user) return;
+            const notifs = user.notifications || [];
+            const unread = notifs.filter(n => n.unread).length;
+            const badge = document.getElementById('notif-badge');
+            badge.textContent = unread;
+            badge.classList.toggle('hidden', unread === 0);
+
+            if (notifs.length === 0) {
+                document.getElementById('notif-list').innerHTML = `<div class="p-4 text-xs text-slate-400 text-center">Nenhuma notificação no momento.</div>`;
+                return;
+            }
+
+            document.getElementById('notif-list').innerHTML = notifs.map(n => `
+                <div class="p-3.5 hover:bg-navy-850 transition flex items-start gap-3 ${n.unread ? 'bg-emerald-500/5' : ''}">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs shrink-0 mt-0.5">
+                        <i class="fa-solid ${n.icon}"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="text-xs font-bold text-white">${n.title}</p>
+                            <span class="text-[10px] text-slate-500">${n.time}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">${n.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleNotifications() {
+            document.getElementById('notif-dropdown').classList.toggle('hidden');
+        }
+
+        function markAllNotifsRead() {
+            const user = getCurrentUser();
+            if (!user || !user.notifications) return;
+            user.notifications.forEach(n => n.unread = false);
+            saveDatabase();
+            renderNotifications();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-navy-900/95 backdrop-blur-md border-l-4 border-emerald-400 text-emerald-300 px-4 py-3 rounded-xl shadow-2xl text-xs font-bold flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto max-w-sm';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-sm text-emerald-400"></i> <span>${msg}</span>`;
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+    </script>
+</body>
+</html>
